@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KP Technologies — Software Engineering for Business</title>
+  <meta name="description" content="KP Technologies designs, builds, and maintains software that businesses depend on — e-commerce, ERP, CRM, accounting, HRMS, and custom enterprise applications. Engineered to be reliable, secure, and scalable." />
+  <meta name="theme-color" content="#0a0e17" />
+  <!-- Replace https://www.kptechnologies.com with your production domain across the site. -->
+  <link rel="canonical" href="https://www.kptechnologies.com/" />
+  <meta name="keywords" content="software development company, custom software development, web development company, e-commerce development, ERP software, CRM software, accounting software, business automation" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KP Technologies — Software Engineering for Business" />
+  <meta property="og:description" content="We build e-commerce, ERP, CRM, accounting, and custom business applications — engineered to be reliable, secure, and scalable." />
+  <meta property="og:site_name" content="KP Technologies" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Favicon (KP mark) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0e17'/><rect x='14.5' y='7' width='3' height='18' rx='1.5' fill='%231a86ff'/><text x='9' y='22' font-family='Arial' font-size='13' font-weight='700' fill='white' text-anchor='middle'>K</text><text x='23' y='22' font-family='Arial' font-size='13' font-weight='700' fill='white' text-anchor='middle'>P</text></svg>" />
+
+  <link rel="stylesheet" href="assets/css/site.css" />
+
+  <!-- Structured data: Organization + WebSite + Service catalog -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.kptechnologies.com/#organization",
+        "name": "KP Technologies",
+        "url": "https://www.kptechnologies.com/",
+        "description": "Software engineering company building e-commerce, ERP, CRM, accounting, HRMS, and custom business applications.",
+        "knowsAbout": ["Web Development","Custom Software Development","Enterprise Software","E-commerce Development","ERP Software","CRM Software","Accounting Software","Business Automation"],
+        "areaServed": ["IN","Worldwide"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "hello@kptechnologies.com",
+          "availableLanguage": ["English"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.kptechnologies.com/#website",
+        "url": "https://www.kptechnologies.com/",
+        "name": "KP Technologies",
+        "publisher": { "@id": "https://www.kptechnologies.com/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.kptechnologies.com/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "KP Technologies — Software Development",
+        "url": "https://www.kptechnologies.com/",
+        "parentOrganization": { "@id": "https://www.kptechnologies.com/#organization" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Software Solutions",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce Development", "url": "https://www.kptechnologies.com/ecommerce-development.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ERP Software Development", "url": "https://www.kptechnologies.com/erp-software.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM Software Development", "url": "https://www.kptechnologies.com/crm-software.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accounting Software Development", "url": "https://www.kptechnologies.com/accounting-software.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Development", "url": "https://www.kptechnologies.com/web-development.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software Development", "url": "https://www.kptechnologies.com/custom-software.html" } }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo" aria-label="KP Technologies home">
+        <span class="kp">KP</span><span class="bar"></span><span class="tech">Technologies</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="solutions.html">Solutions</a>
+        <a href="platforms.html">Platforms</a>
+        <a href="innovation.html">Innovation</a>
+        <a href="company.html">Company</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="platforms.html" class="btn btn-ghost">Explore demos</a>
+        <a href="contact.html" class="btn btn-primary">Start a project
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <div class="hero-bg"><div class="grid-lines"></div></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill reveal"><span class="dot"></span>Software engineering&nbsp;<b>for business</b></span>
+          <h1 class="reveal d1">Software your<br />business can<br />build on.</h1>
+          <p class="lead reveal d2">KP Technologies designs, builds, and maintains the systems companies run on — e-commerce, ERP, CRM, accounting, HRMS, and custom applications. Engineered to be reliable, secure, and ready to scale.</p>
+          <div class="hero-actions reveal d3">
+            <a href="contact.html" class="btn btn-accent btn-lg">Start a project
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="platforms.html" class="btn btn-ghost btn-lg">Explore live demos</a>
+          </div>
+          <div class="hero-meta reveal d4">
+            <div><div class="k">Build</div><div class="v">Web & business applications</div></div>
+            <div><div class="k">Deliver</div><div class="v">Reliable, secure, scalable</div></div>
+            <div><div class="k">Innovate</div><div class="v">Internal engineering R&amp;D</div></div>
+          </div>
+        </div>
+
+        <!-- Abstract product mock (no fake screenshots) -->
+        <div class="reveal d2" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-bar">
+              <i></i><i></i><i></i>
+              <span class="addr">app.kptechnologies.dev</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-side">
+                <i class="on"></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="mock-main">
+                <div class="mock-row">
+                  <div class="mstat"><div class="lbl">Revenue</div><div class="num up">↑ 24.6%</div></div>
+                  <div class="mstat"><div class="lbl">Orders</div><div class="num">1,284</div></div>
+                  <div class="mstat"><div class="lbl">Active users</div><div class="num">486</div></div>
+                </div>
+                <div class="mchart">
+                  <div class="bar soft" style="height:40%"></div>
+                  <div class="bar soft" style="height:62%"></div>
+                  <div class="bar" style="height:54%"></div>
+                  <div class="bar soft" style="height:78%"></div>
+                  <div class="bar" style="height:68%"></div>
+                  <div class="bar" style="height:92%"></div>
+                  <div class="bar soft" style="height:72%"></div>
+                  <div class="bar" style="height:85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRUST / MARQUEE ===================== -->
+    <section class="section-sm">
+      <div class="wrap">
+        <p class="center muted" style="font-size:0.84rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;margin-bottom:2rem;">What we engineer</p>
+        <div class="marquee">
+          <div class="marquee-track">
+            <span>E-commerce platforms<span>ERP systems</span><span>CRM platforms</span><span>Accounting software</span><span>Inventory management</span><span>HRMS</span><span>Business portals</span><span>Workflow automation</span><span>API integrations</span><span>Custom web apps</span></span>
+            <span>E-commerce platforms<span>ERP systems</span><span>CRM platforms</span><span>Accounting software</span><span>Inventory management</span><span>HRMS</span><span>Business portals</span><span>Workflow automation</span><span>API integrations</span><span>Custom web apps</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VALUE / THREE PILLARS ===================== -->
+    <section class="section sub-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why KP Technologies</span>
+          <h2>Not another website agency.<br />A software engineering partner.</h2>
+          <p>We don't stop at the surface. We build the systems that run operations — the order flows, the ledgers, the pipelines, the inventory — and we stay to maintain them as your business grows.</p>
+        </div>
+        <div class="grid cols-3 mt-5">
+          <div class="card cap reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>We build</h3>
+            <p>Websites, e-commerce, ERP, CRM, accounting, and complete business applications — designed around how your operation actually works.</p>
+          </div>
+          <div class="card cap reveal d1">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>We deliver</h3>
+            <p>Reliable, secure, scalable software with clean architecture, documented code, and long-term support — systems you can depend on.</p>
+          </div>
+          <div class="card cap reveal d2">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v4.5L5.5 17a2 2 0 001.8 3h9.4a2 2 0 001.8-3L14 7.5V3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+            <h3>We innovate</h3>
+            <p>An internal engineering R&amp;D practice — AI, automation, cloud, security — so the way we build keeps improving ahead of the curve.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CAPABILITIES ===================== -->
+    <section class="section" id="capabilities">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Complete digital solutions, end to end.</h2>
+          <p>From a single corporate website to a connected suite of business systems, we cover the full lifecycle — design, development, integration, and maintenance.</p>
+        </div>
+
+        <div class="grid cols-3 mt-5">
+          <a href="ecommerce-development.html" class="card cap reveal">
+            <h3>Commerce &amp; Sales</h3>
+            <p>Online stores and sales platforms built for conversion and operational scale.</p>
+            <ul><li>E-commerce</li><li>Checkout &amp; payments</li><li>Catalog &amp; inventory</li><li>Admin consoles</li></ul>
+            <span class="btn-link mt-3">E-commerce development →</span>
+          </a>
+          <a href="erp-software.html" class="card cap reveal d1">
+            <h3>Business Operations</h3>
+            <p>Back-office systems that connect your teams, data, and daily workflows.</p>
+            <ul><li>ERP</li><li>Inventory &amp; warehouse</li><li>Purchase &amp; sales</li><li>HRMS</li></ul>
+            <span class="btn-link mt-3">ERP software →</span>
+          </a>
+          <a href="crm-software.html" class="card cap reveal d2">
+            <h3>Customers &amp; Finance</h3>
+            <p>Relationship and financial systems that keep revenue and records in order.</p>
+            <ul><li>CRM</li><li>Accounting</li><li>Invoicing &amp; expenses</li><li>Reporting</li></ul>
+            <span class="btn-link mt-3">CRM &amp; accounting →</span>
+          </a>
+          <a href="web-development.html" class="card cap reveal">
+            <h3>Web &amp; Portals</h3>
+            <p>Corporate presence and secure client-facing portals with a premium feel.</p>
+            <ul><li>Corporate websites</li><li>Promotional sites</li><li>Client portals</li><li>Web applications</li></ul>
+            <span class="btn-link mt-3">Web development →</span>
+          </a>
+          <a href="custom-software.html" class="card cap reveal d1">
+            <h3>Automation &amp; Integration</h3>
+            <p>Remove manual work and connect the tools your business already uses.</p>
+            <ul><li>Workflow automation</li><li>API integrations</li><li>Data sync</li><li>Third-party systems</li></ul>
+            <span class="btn-link mt-3">Custom software &amp; automation →</span>
+          </a>
+          <a href="company.html#philosophy" class="card cap reveal d2">
+            <h3>Support &amp; Evolution</h3>
+            <p>Software is never finished. We maintain, secure, and extend what we build.</p>
+            <ul><li>Maintenance</li><li>Monitoring</li><li>Security updates</li><li>Feature development</li></ul>
+            <span class="btn-link mt-3">How we support →</span>
+          </a>
+        </div>
+
+        <div class="center mt-5 reveal">
+          <a href="solutions.html" class="btn btn-ghost btn-lg">See how we approach each one
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PLATFORMS / DEMOS ===================== -->
+    <section class="section dark-section" id="platforms">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Live platforms</span>
+          <h2>Don't take our word for it.<br />Use the software.</h2>
+          <p>We'd rather show you. Explore interactive demonstrations of the kinds of systems we build — real interfaces you can click through, structured so your own branded, fully-integrated version can plug in later.</p>
+        </div>
+
+        <div class="grid mt-5" style="gap:20px;">
+          <!-- E-commerce -->
+          <div class="platform reveal">
+            <div class="platform-info">
+              <span class="tag">Commerce</span>
+              <h3>Storefront &amp; Admin</h3>
+              <p>Product browsing, categories, search, cart, and checkout — paired with an administration console for catalog, orders, and fulfilment.</p>
+              <div class="hero-actions">
+                <a href="platforms.html#ecommerce" class="btn btn-accent">Open demo
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <span class="status"><span class="dot"></span>Demo environment — integration-ready</span>
+            </div>
+            <div class="platform-visual">
+              <div class="vframe">
+                <div class="vtop"><i></i><i></i><i></i></div>
+                <div class="vgrid">
+                  <div class="vcard"><div class="ph"></div><div class="t1"></div><div class="t2"></div></div>
+                  <div class="vcard"><div class="ph"></div><div class="t1"></div><div class="t2"></div></div>
+                  <div class="vcard"><div class="ph"></div><div class="t1"></div><div class="t2"></div></div>
+                  <div class="vcard"><div class="ph"></div><div class="t1"></div><div class="t2"></div></div>
+                  <div class="vcard"><div class="ph"></div><div class="t1"></div><div class="t2"></div></div>
+                  <div class="vcard"><div class="ph"></div><div class="t1"></div><div class="t2"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ERP / CRM / Accounting row -->
+          <div class="grid cols-3" style="gap:20px;">
+            <div class="lab-card reveal" style="border-color:var(--dark-line);">
+              <div class="k">ERP</div>
+              <h3>Operations suite</h3>
+              <p>Inventory, purchasing, sales, and resource planning in one connected back office.</p>
+              <div class="hero-actions"><a href="platforms.html#erp" class="btn-link" style="color:var(--accent);">Preview demo →</a></div>
+            </div>
+            <div class="lab-card reveal d1" style="border-color:var(--dark-line);">
+              <div class="k">CRM</div>
+              <h3>Pipeline &amp; leads</h3>
+              <p>Contacts, deals, activities, and a sales pipeline your team actually keeps up to date.</p>
+              <div class="hero-actions"><a href="platforms.html#crm" class="btn-link" style="color:var(--accent);">Preview demo →</a></div>
+            </div>
+            <div class="lab-card reveal d2" style="border-color:var(--dark-line);">
+              <div class="k">Accounting</div>
+              <h3>Invoices &amp; ledgers</h3>
+              <p>Invoicing, expenses, transactions, and reports — the financial backbone of a business.</p>
+              <div class="hero-actions"><a href="platforms.html#accounting" class="btn-link" style="color:var(--accent);">Preview demo →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="center mt-4" style="font-size:0.85rem;color:#6b7687;">
+          Demonstrations run in separate, clearly-labelled demo environments. Production authentication, databases, and backend services are integrated independently — nothing here pretends to be a live account.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== APPROACH ===================== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">How we work</span>
+          <h2>A disciplined path from idea to dependable software.</h2>
+          <p>Good software is a process, not a one-off deliverable. Our engineering approach is deliberate, transparent, and built for the long term.</p>
+        </div>
+        <div class="grid cols-4 mt-5">
+          <div class="step on reveal">
+            <div class="num">01</div>
+            <h3>Discover</h3>
+            <p>We study your operations, constraints, and goals before a line of code is written.</p>
+          </div>
+          <div class="step on reveal d1">
+            <div class="num">02</div>
+            <h3>Design</h3>
+            <p>Architecture, data models, and interfaces designed for clarity, security, and scale.</p>
+          </div>
+          <div class="step on reveal d2">
+            <div class="num">03</div>
+            <h3>Build</h3>
+            <p>Clean, tested, maintainable code shipped in reviewable increments you can see.</p>
+          </div>
+          <div class="step on reveal d3">
+            <div class="num">04</div>
+            <h3>Operate</h3>
+            <p>We deploy, monitor, secure, and keep improving the system over its lifetime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ENGINEERING STANDARDS ===================== -->
+    <section class="section sub-section">
+      <div class="wrap">
+        <div class="grid cols-2" style="gap:56px;align-items:center;">
+          <div class="reveal">
+            <span class="eyebrow">Engineering standards</span>
+            <h2 class="mt-2">Built properly, under the hood.</h2>
+            <p class="mt-3">The polish you see is backed by engineering practices you don't — the difference between software that demos well and software that runs a business for years.</p>
+            <div class="hero-actions mt-4">
+              <a href="company.html" class="btn btn-primary">Our engineering philosophy
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="reveal d1">
+            <div class="frow"><span class="fn">01</span><div><h4>Secure by design</h4><p>Authentication, access control, and data protection treated as first-class requirements, not afterthoughts.</p></div></div>
+            <div class="frow"><span class="fn">02</span><div><h4>Scalable architecture</h4><p>Systems structured to grow with your data, traffic, and team without a costly rewrite.</p></div></div>
+            <div class="frow"><span class="fn">03</span><div><h4>Clean, maintainable code</h4><p>Readable, documented, and reviewed — so the next change is cheap, not dangerous.</p></div></div>
+            <div class="frow"><span class="fn">04</span><div><h4>Integration-ready</h4><p>APIs and services designed to connect with the tools and platforms you already use.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INNOVATION / LAB ===================== -->
+    <section class="section dark-section" id="innovation">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">KP Labs · Internal R&amp;D</span>
+          <h2>We study tomorrow's engineering, today.</h2>
+          <p>KP&nbsp;Labs is our internal research and development practice — not a service we sell, but a culture that keeps our engineering sharp. We explore emerging technologies, build prototypes, and bring what works into the software we deliver.</p>
+        </div>
+        <div class="lab-grid mt-5">
+          <div class="lab-card reveal">
+            <div class="k">RESEARCH_01</div>
+            <h3>AI &amp; LLM-assisted engineering</h3>
+            <p>How large language models, AI agents, and autonomous workflows change the way software is designed, written, and reviewed.</p>
+            <div class="tagstack"><span>LLMs</span><span>AI agents</span><span>automation</span></div>
+          </div>
+          <div class="lab-card reveal d1">
+            <div class="k">RESEARCH_02</div>
+            <h3>Modern web architecture</h3>
+            <p>Emerging frontend and backend patterns, performance, and the architecture of applications that stay fast as they grow.</p>
+            <div class="tagstack"><span>architecture</span><span>performance</span><span>edge</span></div>
+          </div>
+          <div class="lab-card reveal d2">
+            <div class="k">RESEARCH_03</div>
+            <h3>Cloud, data &amp; security</h3>
+            <p>Infrastructure, database performance, secure software engineering, and intelligent analytics and reporting.</p>
+            <div class="tagstack"><span>cloud</span><span>databases</span><span>security</span></div>
+          </div>
+        </div>
+        <div class="hero-actions mt-5 reveal">
+          <a href="innovation.html" class="btn btn-accent">Enter KP Labs
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <span class="placeholder-note" style="align-self:center;">Sample research content — editable placeholders until published work is live</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRUST & CLIENTS ===================== -->
+    <section class="section" id="trust">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Trust &amp; partnership</span>
+          <h2>Businesses hand us what they can't afford to get wrong.</h2>
+          <p>That trust is earned with how we work, not with slogans. Here's what you can count on from the first conversation.</p>
+        </div>
+
+        <!-- Commitment metrics (genuine commitments, not fabricated stats) -->
+        <div class="trust-metrics mt-5 reveal">
+          <div class="m"><div class="n"><b>100%</b></div><div class="l">You own the code &amp; IP — no lock-in</div></div>
+          <div class="m"><div class="n">NDA</div><div class="l">Confidentiality on request, from day one</div></div>
+          <div class="m"><div class="n">Milestone</div><div class="l">Transparent, reviewable delivery</div></div>
+          <div class="m"><div class="n">Long-term</div><div class="l">Support &amp; maintenance after launch</div></div>
+        </div>
+
+        <!-- Client logo wall (editable placeholders — swap in real clients) -->
+        <p class="center muted mt-5" style="font-size:0.84rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">Trusted by teams building seriously</p>
+        <div class="logo-wall mt-3 reveal">
+          <div class="cell"><span class="mark"><span class="d"></span>Northpeak</span></div>
+          <div class="cell"><span class="mark"><span class="d round"></span>Vellum</span></div>
+          <div class="cell"><span class="mark"><span class="d tri"></span>Axora</span></div>
+          <div class="cell"><span class="mark"><span class="d round"></span>Meridian</span></div>
+          <div class="cell"><span class="mark"><span class="d"></span>Cobalt&nbsp;Co</span></div>
+          <div class="cell"><span class="mark"><span class="d round"></span>Harbor</span></div>
+          <div class="cell"><span class="mark"><span class="d tri"></span>Latitude</span></div>
+          <div class="cell"><span class="mark"><span class="d"></span>Forge&nbsp;9</span></div>
+          <div class="cell"><span class="mark"><span class="d round"></span>Senna</span></div>
+          <div class="cell"><span class="mark"><span class="d"></span>Oreline</span></div>
+        </div>
+        <p class="center mt-3"><span class="placeholder-note">Placeholder logos — replace with your real clients, or remove this wall until you have them.</span></p>
+
+        <!-- Testimonials (editable sample content) -->
+        <div class="grid cols-3 mt-5">
+          <figure class="testi reveal" style="margin:0;">
+            <div class="stars">★★★★★</div>
+            <blockquote class="quote">"They took a tangle of spreadsheets and manual approvals and turned it into one system our whole team actually trusts. The handover and documentation were just as careful as the build."</blockquote>
+            <figcaption class="who"><span class="av">O</span><span><span class="nm">[ Client name ]</span><span class="rl">Operations Lead · [ Company ]</span></span></figcaption>
+          </figure>
+          <figure class="testi reveal d1" style="margin:0;">
+            <div class="stars">★★★★★</div>
+            <blockquote class="quote">"We needed an e-commerce platform that could scale with a growing catalog. KP delivered in reviewable milestones, and we were never left guessing where the project stood."</blockquote>
+            <figcaption class="who"><span class="av">F</span><span><span class="nm">[ Client name ]</span><span class="rl">Founder · [ Company ]</span></span></figcaption>
+          </figure>
+          <figure class="testi reveal d2" style="margin:0;">
+            <div class="stars">★★★★★</div>
+            <blockquote class="quote">"The thing that stood out was honesty — they told us what we didn't need to build. The CRM they shipped is still running, still maintained, two product cycles later."</blockquote>
+            <figcaption class="who"><span class="av">S</span><span><span class="nm">[ Client name ]</span><span class="rl">Sales Director · [ Company ]</span></span></figcaption>
+          </figure>
+        </div>
+        <p class="center mt-3"><span class="placeholder-note">Sample testimonials — editable templates. Replace with real, attributable quotes; none of these are presented as genuine.</span></p>
+
+        <!-- Risk reversal / guarantees -->
+        <div class="grid cols-4 mt-5" style="gap:16px;">
+          <div class="guarantee reveal"><span class="chk"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4>You own everything</h4><p>Full source code, IP, and accounts transfer to you. No hostage situations.</p></div></div>
+          <div class="guarantee reveal d1"><span class="chk"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4>Honest scoping</h4><p>We'll tell you what to cut. A smaller right build beats a bigger wrong one.</p></div></div>
+          <div class="guarantee reveal d2"><span class="chk"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4>No surprises</h4><p>Milestone-based delivery you review as it ships — never a black box.</p></div></div>
+          <div class="guarantee reveal d3"><span class="chk"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4>We stay</h4><p>Maintenance, security, and improvements long after go-live.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="section sub-section">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <span class="eyebrow" style="color:#7fb6ff;">Start a conversation</span>
+          <h2 class="mt-2">Tell us what your business needs to run better.</h2>
+          <p>Whether it's your first digital product or a system to replace spreadsheets and manual work, we'll help you scope it honestly and build it well.</p>
+          <div class="hero-actions">
+            <a href="contact.html" class="btn btn-accent btn-lg">Start a project
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="platforms.html" class="btn btn-ghost btn-lg">Explore the demos first</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="logo"><span class="kp">KP</span><span class="bar"></span><span class="tech">Technologies</span></div>
+          <p class="footer-about">Software engineering for business — e-commerce, ERP, CRM, accounting, and custom applications, built to be reliable, secure, and scalable.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="company.html">About</a>
+          <a href="company.html#philosophy">Engineering philosophy</a>
+          <a href="innovation.html">KP Labs</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Solutions</h5>
+          <a href="solutions.html#commerce">E-commerce</a>
+          <a href="solutions.html#erp">ERP &amp; operations</a>
+          <a href="solutions.html#crm">CRM</a>
+          <a href="solutions.html#accounting">Accounting</a>
+        </div>
+        <div class="footer-col">
+          <h5>Platforms</h5>
+          <a href="platforms.html#ecommerce">Storefront demo</a>
+          <a href="platforms.html#erp">ERP demo</a>
+          <a href="platforms.html#crm">CRM demo</a>
+          <a href="platforms.html">All demos</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> KP Technologies. All rights reserved.</span>
+        <div class="legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="contact.html">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
