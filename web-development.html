@@ -45,15 +45,14 @@
     <div class="wrap nav-inner">
       <a href="index.html" class="logo"><span class="kp">KP</span><span class="bar"></span><span class="tech">Technologies</span></a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="solutions.html" class="active">Solutions</a>
-        <a href="platforms.html">Platforms</a>
-        <a href="innovation.html">Innovation</a>
-        <a href="company.html">Company</a>
+        <a href="solutions.html" class="active">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="company.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-cta">
-        <a href="platforms.html" class="btn btn-ghost">See our work</a>
-        <a href="contact.html" class="btn btn-primary">Start a project
+        <a href="index.html#projects" class="btn btn-ghost">Our work</a>
+        <a href="contact.html" class="btn btn-primary">Get a quote
           <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -66,7 +65,7 @@
       <div class="hero-bg"><div class="grid-lines"></div></div>
       <div class="wrap">
         <div class="breadcrumb reveal"><a href="index.html">Home</a> / <a href="solutions.html">Solutions</a> / <span>Web Development</span></div>
-        <div class="grid" style="grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;">
+        <div class="split">
           <div>
             <span class="eyebrow reveal" style="margin-top:1rem;">Web Development</span>
             <h1 class="reveal d1">A web presence that looks the part — and performs like it.</h1>
@@ -84,13 +83,7 @@
             </div>
           </div>
           <div class="reveal d2" aria-hidden="true">
-            <div class="mock" style="transform:perspective(1600px) rotateY(-9deg);">
-              <div class="mock-bar"><i></i><i></i><i></i><span class="addr">yourbrand.com</span></div>
-              <div class="mock-main" style="padding:18px;">
-                <div class="vcard" style="margin-bottom:10px;"><div class="ph" style="height:60px;"></div></div>
-                <div class="mock-row"><div class="mstat"><div class="lbl">Load</div><div class="num up">0.8s</div></div><div class="mstat"><div class="lbl">CWV</div><div class="num up">Good</div></div><div class="mstat"><div class="lbl">Mobile</div><div class="num">100</div></div></div>
-              </div>
-            </div>
+            <img class="img-frame tilt" src="assets/img/hero-web.png" alt="Website project screenshot" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -106,16 +99,32 @@
       </div>
     </section>
 
-    <section class="section">
+    <!-- See how it looks -->
+    <section class="section dark-section" id="screens">
       <div class="wrap">
-        <div class="section-head reveal"><span class="eyebrow">What we build</span><h2>From marketing sites to full web apps.</h2></div>
+        <div class="section-head reveal">
+          <span class="eyebrow" style="color:#7fb6ff;">See it for real</span>
+          <h2>How your website will look.</h2>
+          <p>Real screens from the kind of website we build — so you know exactly what you're getting before you spend anything.</p>
+        </div>
         <div class="grid cols-3 mt-5">
-          <div class="card cap reveal"><h3>Corporate websites</h3><p>A premium, credible presence that represents your business properly.</p></div>
-          <div class="card cap reveal d1"><h3>Promotional sites</h3><p>Campaign and product sites built to convert and launch fast.</p></div>
-          <div class="card cap reveal d2"><h3>Business &amp; client portals</h3><p>Secure, role-based portals where customers and partners self-serve.</p></div>
-          <div class="card cap reveal"><h3>Custom web applications</h3><p>Interactive tools and dashboards for workflows no product handles.</p></div>
-          <div class="card cap reveal d1"><h3>Performance &amp; SEO</h3><p>Fast pages, strong Core Web Vitals, structured data, and clean metadata.</p></div>
-          <div class="card cap reveal d2"><h3>CMS integration</h3><p>Edit your own content with a CMS or headless setup, no developer needed.</p></div>
+          <figure class="screen-card reveal"><img src="assets/img/web-1.png" alt="Your homepage, making the first impression" loading="lazy" decoding="async" /><figcaption>Your homepage, making the first impression</figcaption></figure>
+          <figure class="screen-card reveal d1"><img src="assets/img/web-2.png" alt="The same site on mobile" loading="lazy" decoding="async" /><figcaption>The same site on mobile</figcaption></figure>
+          <figure class="screen-card reveal d2"><img src="assets/img/web-3.png" alt="Enquiries arriving from the site" loading="lazy" decoding="async" /><figcaption>Enquiries arriving from the site</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="eyebrow">What you get</span><h2>Everything a serious website includes.</h2><p>Every module below is explained the way we’d explain it on a call — in plain language, not technical terms. You only pay for the modules you need.</p></div>
+        <div class="grid cols-3 mt-5">
+          <div class="card cap module-card reveal"><h3>Design &amp; branding</h3><p>A look that's yours, not a template.</p><ul class="incl-list"><li>Designed around your brand &amp; logo</li><li>Premium feel on every screen</li><li>Never reused for another client</li></ul></div>
+          <div class="card cap module-card reveal d1"><h3>Pages &amp; content</h3><p>Clear words customers understand.</p><ul class="incl-list"><li>Home, services, about, contact &amp; more</li><li>Written in plain, convincing language</li><li>Updated for you whenever you need</li></ul></div>
+          <div class="card cap module-card reveal d2"><h3>Enquiry &amp; contact</h3><p>Turn visitors into phone calls.</p><ul class="incl-list"><li>Forms that reach you instantly</li><li>Click-to-call &amp; WhatsApp buttons</li><li>Map &amp; directions built in</li></ul></div>
+          <div class="card cap module-card reveal"><h3>Found on Google</h3><p>Built for search from day one.</p><ul class="incl-list"><li>The right keywords on the right pages</li><li>Technical SEO done properly</li><li>Fast enough to rank</li></ul></div>
+          <div class="card cap module-card reveal d1"><h3>Speed &amp; mobile</h3><p>Nobody waits for your site.</p><ul class="incl-list"><li>Loads in a blink</li><li>Perfect on phones &amp; tablets</li><li>Images optimised automatically</li></ul></div>
+          <div class="card cap module-card reveal d2"><h3>Care after launch</h3><p>We keep it healthy.</p><ul class="incl-list"><li>Hosting &amp; security handled</li><li>Small changes done for you</li><li>Backups &amp; monitoring</li></ul></div>
         </div>
       </div>
     </section>
@@ -128,6 +137,30 @@
           <div class="step on reveal d1"><div class="num">02</div><h3>Design</h3><p>A distinctive visual identity and UX, not a recycled template.</p></div>
           <div class="step on reveal d2"><div class="num">03</div><h3>Build</h3><p>Semantic, fast, accessible code with SEO baked in.</p></div>
           <div class="step on reveal d3"><div class="num">04</div><h3>Launch &amp; optimise</h3><p>Analytics, Search Console, and ongoing improvement.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sub-section">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal">
+            <span class="eyebrow">Pricing</span>
+            <h2 class="mt-2">Simple, honest website pricing.</h2>
+            <p class="mt-3">Pay once and own the system outright, or subscribe monthly with hosting, updates, and support included. Either way, the full price is in writing before we start — and you pay for each milestone only after you've approved it.</p>
+            <div class="hero-actions mt-4">
+              <a href="pricing.html#plans" class="btn btn-primary">See full pricing details
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="pricing.html#satisfaction" class="btn-link" style="align-self:center;">Pay only after satisfaction →</a>
+            </div>
+          </div>
+          <div class="reveal d1">
+            <div class="price-teaser">
+              <div class="pt">Project quote<p>Own it outright — source code &amp; IP included.</p></div>
+              <div class="pt">Monthly quote<p>Hosting, updates &amp; support included.</p></div>
+            </div>
+            <p class="mt-2"><span class="placeholder-note">Both quoted free, in writing, before any work begins.</span></p>
+          </div>
         </div>
       </div>
     </section>
@@ -152,7 +185,7 @@
           <a href="ecommerce-development.html" class="card reveal"><h4>E-commerce →</h4><p style="font-size:0.9rem;">Sell online, properly.</p></a>
           <a href="custom-software.html" class="card reveal d1"><h4>Custom software →</h4><p style="font-size:0.9rem;">Web apps and automation.</p></a>
           <a href="crm-software.html" class="card reveal d2"><h4>CRM software →</h4><p style="font-size:0.9rem;">Capture leads from the site.</p></a>
-          <a href="platforms.html" class="card reveal d3"><h4>Platform demos →</h4><p style="font-size:0.9rem;">See the work in action.</p></a>
+          <a href="index.html#projects" class="card reveal d3"><h4>Our work →</h4><p style="font-size:0.9rem;">See real projects we’ve built.</p></a>
         </div>
       </div>
     </section>
@@ -175,14 +208,36 @@
 
   <footer class="footer">
     <div class="wrap">
+      <div class="footer-cta">
+        <div>
+          <h3>Have a project in mind?</h3>
+          <p>Tell us what you need in your own words — we’ll call you back within one business day, with honest advice and a written quote.</p>
+        </div>
+        <div class="hero-actions" style="margin:0;">
+          <a href="contact.html" class="btn btn-accent btn-lg">Request a call back
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="index.html#projects" class="btn btn-ghost btn-lg">See our work</a>
+        </div>
+      </div>
       <div class="footer-top">
         <div>
           <div class="logo"><span class="kp">KP</span><span class="bar"></span><span class="tech">Technologies</span></div>
-          <p class="footer-about">Software engineering for business — e-commerce, ERP, CRM, accounting, and custom applications, built to be reliable, secure, and scalable.</p>
+          <p class="footer-about">We build the websites and business software companies run on — e-commerce, ERP, CRM, HRMS, accounting, and custom applications. Clear pricing, one-time or subscription, and you pay only when you’re satisfied.</p>
+          <div class="footer-contact">
+            <a href="mailto:hello@kptechnologies.com"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l7 5 7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>[ hello@kptechnologies.com ]</a>
+            <a href="tel:+910000000000"><svg viewBox="0 0 20 20" fill="none"><path d="M4 3h3l1.5 4-2 1.5a12 12 0 005 5L13 11.5 17 13v3a1.5 1.5 0 01-1.6 1.5C8.6 17 3 11.4 2.5 4.6A1.5 1.5 0 014 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>[ +91 00000 00000 ]</a>
+            <span style="display:inline-flex;align-items:center;gap:0.55rem;font-size:0.92rem;"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" style="color:var(--accent);flex:none;"><path d="M10 18s-6-5.2-6-9.6A6 6 0 0110 2a6 6 0 016 6.4C16 12.8 10 18 10 18z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8.2" r="2" stroke="currentColor" stroke-width="1.6"/></svg>[ City, India ]</span>
+          </div>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.5v11h-3v-11h3zM5 3.6a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM20.5 13.1v6.4h-3v-5.9c0-1.5-.6-2.4-1.9-2.4-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9v6h-3v-11h3v1.5c.4-.7 1.3-1.7 3.1-1.7 2.3 0 3.8 1.5 3.8 4.8z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9.2c0 3 2.4 5.6 5.5 6.2l1.5-1.4-2-1.3-1 .7a4.6 4.6 0 01-2-2.1l.8-1-1.3-2-1.5.9z" fill="currentColor"/></svg></a>
+          </div>
         </div>
-        <div class="footer-col"><h5>Solutions</h5><a href="ecommerce-development.html">E-commerce development</a><a href="erp-software.html">ERP software</a><a href="crm-software.html">CRM software</a><a href="accounting-software.html">Accounting software</a></div>
-        <div class="footer-col"><h5>More</h5><a href="web-development.html">Web development</a><a href="custom-software.html">Custom software</a><a href="platforms.html">Platform demos</a><a href="innovation.html">KP Labs</a></div>
-        <div class="footer-col"><h5>Company</h5><a href="company.html">About</a><a href="company.html#philosophy">Engineering philosophy</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h5>Services</h5><a href="ecommerce-development.html">E-commerce development</a><a href="erp-software.html">ERP software</a><a href="crm-software.html">CRM software</a><a href="accounting-software.html">Accounting software</a><a href="hrms-software.html">HRMS software</a><a href="web-development.html">Web development</a><a href="custom-software.html">Custom software</a></div>
+        <div class="footer-col"><h5>Explore</h5><a href="index.html#projects">Our work</a><a href="pricing.html">Pricing &amp; plans</a><a href="solutions.html">All services</a></div>
+        <div class="footer-col"><h5>Company</h5><a href="company.html">About us</a><a href="company.html#philosophy">How we work</a><a href="pricing.html#satisfaction">Pay after satisfaction</a><a href="contact.html">Contact</a></div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> KP Technologies. All rights reserved.</span>

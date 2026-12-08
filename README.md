@@ -5,113 +5,71 @@ dependencies — open `index.html` in a browser, or serve the folder with any st
 
 ## Pages
 
+Navigation: **Services · Pricing · About · Contact** (primary CTA: "Get a quote").
+
 | File | Purpose |
 |------|---------|
-| `index.html` | Home — positioning, capabilities, platform/demo preview, approach, KP Labs, CTA |
-| `solutions.html` | Deep dive into each capability area (commerce, ERP, CRM, accounting, web/custom) |
-| `platforms.html` | Interactive software demos — **integration-ready**, built for separate apps |
-| `innovation.html` | KP Labs — internal R&D culture and the Journal (sample articles) |
+| `index.html` | Home — hero with auto-advancing project slider (01/03), trust strip, numbered "What we do", solution showcase 01–06, PROJECT 01/02/03 rows, why us, how we work, pricing models, testimonials & guarantees, numbered FAQ, CTA |
+| `solutions.html` | Services hub — every capability area in customer language, linking to its page and pricing |
+| `pricing.html` | One-time vs subscription models, what each solution includes (no published amounts — everything quoted in writing), Pay-After-Satisfaction policy, comparison table, FAQ |
 | `company.html` | About, who we serve, engineering philosophy, standards |
-| `contact.html` | Inquiry form (front-end only) + contact details |
+| `contact.html` | "Share your details, we'll call you back" — form (front-end only), what-happens-next steps, contact details |
 
-### SEO landing pages (one per head keyword)
+### Service pages (one per head keyword)
+
+Each has: hero with image, the customer problem, a dark **"How it will look" gallery**
+(`#screens`, 3 images), **"What you get" modules with plain-language feature bullets**,
+pricing teaser (quote-based, no amounts), FAQ with structured data, related services, CTA.
 
 | File | Target search intent |
 |------|----------------------|
-| `ecommerce-development.html` | E-commerce website / software development |
-| `erp-software.html` | ERP software development, business management software |
-| `crm-software.html` | CRM software development, sales pipeline |
-| `accounting-software.html` | Accounting / invoicing / financial software |
-| `web-development.html` | Web development company, corporate websites, web apps |
-| `custom-software.html` | Custom software development, automation, integrations |
+| `ecommerce-development.html` | E-commerce website / online store development |
+| `erp-software.html` | ERP / business management software |
+| `crm-software.html` | CRM software |
+| `accounting-software.html` | Accounting / invoicing software |
+| `hrms-software.html` | HRMS / employee management software |
+| `web-development.html` | Web development, corporate websites |
+| `custom-software.html` | Custom software, automation, integrations |
 
-Each has a unique title/description, `Service` + `BreadcrumbList` + `FAQPage` structured
-data, a native (no-JS) FAQ accordion, internal links to related solutions, and the shared
-trust framing.
-
-### SEO & infrastructure files
+### SEO & infrastructure
 
 - `sitemap.xml` — all indexable URLs (update the domain before launch).
 - `robots.txt` — allows crawling + points to the sitemap.
 - `404.html` — branded not-found page (`noindex`).
+- Unique titles/descriptions, Open Graph, canonical, Organization/Service/FAQ JSON-LD,
+  semantic headings, internal linking, mobile-first responsive layout.
 
 ## Structure
 
 ```
-index.html, solutions.html, platforms.html, innovation.html, company.html, contact.html
+*.html                 ← pages (plain HTML, no framework)
 assets/
-  css/site.css   ← the whole design system (tokens, components, layout)
-  js/site.js     ← nav, mobile menu, scroll reveals, year, contact form
+  css/site.css         ← the whole design system (tokens, components, layout)
+  js/site.js           ← nav, mobile menu, reveals, hero slider, solution showcase, form
+  img/                 ← YOUR images — see assets/img/README.md for the exact filenames
 logo (1).png, logo white.png, logo.jpg   ← brand marks (wordmark is rendered in CSS)
 ```
 
-The "KP | Technologies" wordmark in the nav/footer is rendered in CSS (`.logo`), so it
-stays crisp and themeable. The PNG/JPG logos remain available for social images, email, etc.
+## Before launch — checklist
 
-## Design system
+1. **Images** — add every file listed in `assets/img/README.md` (the site uses plain
+   `<img>` tags with no fallbacks; missing files show as broken images).
+2. **Projects** — edit the `[ Project name ]` placeholders in `index.html`
+   (hero slider captions + PROJECT 01/02/03 rows).
+3. **Contact details** — footer email/phone/city on every page, `contact.html` side panel,
+   and the social links (`#` placeholders) in the footer.
+4. **Testimonials** — replace the sample quotes on `index.html` with real, attributable ones.
+5. **Company facts** — `company.html` (founded, HQ).
+6. **Domain** — find-and-replace `https://www.kptechnologies.com` across the folder
+   (canonicals, JSON-LD, `sitemap.xml`, `robots.txt`).
+7. **Contact form** — wire the `data-contact-form` handler in `assets/js/site.js` to your
+   email service, form backend, or CRM. The on-screen success message already promises a
+   call back within one business day — make sure that promise is kept.
 
-Everything lives in `assets/css/site.css`, driven by CSS custom properties under `:root`:
-accent blue `--accent: #1a86ff` (from the logo), a monochrome ink/surface scale, Inter +
-JetBrains Mono typography, and reusable components (`.btn`, `.card`, `.cap`, `.platform`,
-`.lab-card`, `.cta-band`, `.mock`, etc.). Change a token once to re-theme globally.
+## Positioning (baked into the copy)
 
-## Before launch — one global change
-
-Replace **`https://www.kptechnologies.com`** with your real production domain everywhere it
-appears: in each page's `<link rel="canonical">`, the Open Graph / JSON-LD URLs, `sitemap.xml`,
-and `robots.txt`. A single find-and-replace across the folder does it.
-
-## Things to fill in (clearly marked placeholders)
-
-Nothing fabricated is presented as real. Replace these when you have genuine content:
-
-- **Contact details** — `contact.html` (email, phone, office) and footer.
-- **Company facts** — `company.html` (founded, HQ) marked `Editable`.
-- **Client logos & testimonials** — the "Trust & clients" section on `index.html`. The logo
-  wall and testimonial cards are labelled placeholders; swap in real, attributable names and
-  quotes, or remove the blocks until you have them. The *trust signals* beside them
-  (code/IP ownership, NDA, milestone delivery, long-term support) are genuine and can stay.
-- **KP Labs articles** — `innovation.html` Journal entries are labelled samples.
-- **Demo app URLs** — see below.
-
-## SEO built in
-
-- Unique `<title>` + meta description + canonical on every page.
-- Open Graph / Twitter cards for social sharing.
-- Structured data: `Organization` + `WebSite` (with `SearchAction`) + service catalog on home;
-  `BreadcrumbList` on interior pages; `Service` + `FAQPage` on each solution landing page.
-- Semantic headings (single `H1` per page), breadcrumbs, and heavy internal linking.
-- `sitemap.xml`, `robots.txt`, branded `404.html`, mobile-first responsive layout.
-- Analytics/Search Console ready — drop your snippet into the `<head>` (or just before
-  `</body>`) across pages when you're ready.
-
-## Connecting the real applications (future integration)
-
-The demos are shells designed to connect to your separately-built apps. In
-`platforms.html`, set the URLs in the inline `DEMO_URLS` object:
-
-```js
-var DEMO_URLS = {
-  ecommerce:         "https://shop-demo.kptechnologies.dev",
-  "ecommerce-admin": "https://admin-demo.kptechnologies.dev",
-  erp:               "https://erp-demo.kptechnologies.dev",
-  crm:               "https://crm-demo.kptechnologies.dev",
-  accounting:        "https://books-demo.kptechnologies.dev"
-};
-```
-
-Each app is expected to live on its **own URL/subdomain** with its own authentication,
-database, and backend — keeping this marketing site decoupled from product code.
-
-## Contact form
-
-`contact.html`'s form is intentionally front-end only (no data leaves the browser). Wire
-the `data-contact-form` submit handler in `assets/js/site.js` to your email service,
-form backend (e.g. Formspree), or CRM/API endpoint to start receiving inquiries.
-
-## Notes
-
-- Responsive from large desktop down to mobile; sticky translucent nav with a mobile menu.
-- Scroll-reveal animations respect `prefers-reduced-motion`.
-- SEO: per-page `<title>`/description, Open Graph, canonical, and Organization JSON-LD on home.
-- No framework lock-in — easy to later port into a CMS or a React/Vite app if desired.
+- Plain language a non-technical business owner understands.
+- **Pay only after satisfaction** — milestones reviewed and approved before payment.
+- **No published prices** — every project is quoted free, itemised, in writing.
+- One-time purchase (own the code & IP) or monthly subscription (everything handled).
+- Contact flow promises a **call back**, not paperwork.
