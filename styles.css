@@ -34,9 +34,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-/* In-page links use the browser's native instant jump: no smooth-scroll here and no
-   scripted scrolling in script.js, so a click moves the page exactly once.
-   scroll-padding-top keeps the target clear of the sticky header. */
+/* Keep in-page destinations clear of the sticky header for native and scripted jumps. */
 html { scroll-padding-top: 80px; }
 body {
   margin: 0;
@@ -707,9 +705,7 @@ p, li { text-wrap: pretty; }
 /* ----- Footer ------------------------------------------------------------ */
 
 .site-footer { background: #07101e; color: #fff; }
-/* Mobile: Explore + Solutions link columns share one row; brand and CTA span full width. */
-.footer-main { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; padding-top: 38px; padding-bottom: 28px; }
-.footer-brand-col, .footer-cta-col { grid-column: 1 / -1; }
+.footer-main { display: grid; grid-template-columns: 1fr; gap: 26px; padding-top: 38px; padding-bottom: 28px; }
 .brand-footer img { width: 190px; }
 .footer-brand-col p { max-width: 320px; margin: 14px 0 12px; color: #8fa1b6; font-size: 12px; line-height: 1.7; }
 .footer-location { display: inline-flex; align-items: center; gap: 7px; color: #91a4b9; font-size: 11px; }
@@ -734,14 +730,12 @@ p, li { text-wrap: pretty; }
 .footer-link-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .footer-link-col h2 { margin: 0 0 6px; color: #f0f5fa; font-size: 13px; font-weight: 800; }
 .footer-link-col a { color: #90a1b5; font-size: 12px; }
-.footer-link-col a:hover, .footer-legal a:hover { color: #69c2ff; }
+.footer-link-col a:hover { color: #69c2ff; }
 .footer-label { color: #63bfff; font-size: 10px; font-weight: 850; letter-spacing: .13em; }
 .footer-cta-col h2 { margin: 8px 0 12px; font-size: 22px; line-height: 1.1; letter-spacing: -.035em; font-weight: 800; }
 /* Block-level links so the call-back underline and the WhatsApp line never share a row. */
 .footer-contact-link { display: flex; width: fit-content; align-items: center; gap: 10px; padding-bottom: 7px; border-bottom: 1px solid #268ac5; color: #fff; font-size: 13px; font-weight: 800; }
 .footer-contact-link span { color: #5ebdff; }
-.footer-legal { display: flex; gap: 14px; margin-top: 18px; }
-.footer-legal a { color: #73869c; font-size: 10px; }
 .footer-bottom {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   padding-top: 12px; padding-bottom: 14px;
@@ -850,8 +844,7 @@ p, li { text-wrap: pretty; }
   .form-heading h3 { font-size: 20px; }
   .form-row { grid-template-columns: 1fr 1fr; gap: 12px; }
 
-  .footer-main { grid-template-columns: 1.4fr .75fr .8fr .95fr; gap: 32px; padding-top: 48px; padding-bottom: 32px; }
-  .footer-brand-col, .footer-cta-col { grid-column: auto; }
+  .footer-main { grid-template-columns: 1.4fr 1fr; gap: 56px; padding-top: 48px; padding-bottom: 32px; }
   .footer-bottom span:nth-child(2) { display: inline; }
   .footer-bottom a { margin-left: 0; }
 }
@@ -889,20 +882,6 @@ p, li { text-wrap: pretty; }
   .capability-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .detail-head h3 { font-size: 32px; }
 }
-
-/* =========================================================================
-   Legal pages
-   ========================================================================= */
-
-.legal-page { min-height: 100vh; background: var(--surface-2); }
-.legal-header { background: #fff; border-bottom: 1px solid var(--line); }
-.legal-header .container { min-height: 72px; display: flex; align-items: center; justify-content: space-between; }
-.legal-main { max-width: 850px; padding-top: 48px; padding-bottom: 72px; }
-.legal-main h1 { margin-bottom: 8px; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.05em; }
-.legal-updated { margin-bottom: 26px; color: #8492a3; font-size: 12px; }
-.legal-main h2 { margin-top: 26px; margin-bottom: 8px; font-size: 18px; }
-.legal-main p, .legal-main li { color: #536579; font-size: 14px; line-height: 1.75; }
-.legal-notice { padding: 12px 14px; border: 1px solid #f4d58d; border-radius: 6px; background: #fffbeb; color: #785b21; font-size: 12px; }
 
 /* =========================================================================
    Reduced motion

@@ -86,9 +86,25 @@ document.querySelectorAll("[data-prefill]").forEach((link) => {
   link.addEventListener("click", () => selectService(link.dataset.prefill));
 });
 
-// In-page navigation is fully native: instant anchor jumps, positioned by the CSS
-// scroll-padding-top offset. No smooth scrolling, no scripted scrolls, no hash
-// re-handling — one jump per click and nothing can move the page afterwards.
+// Footer section navigation updates the address bar without the browser's native
+// fragment scroll, then performs one scroll using the CSS scroll-padding offset.
+// This avoids browsers applying a second scroll while retaining normal hash URLs.
+document.querySelectorAll(".footer-link-col a[href^='#']").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target) return;
+
+    event.preventDefault();
+    history.pushState(null, "", link.hash);
+    // Move focus off the footer link before scrolling. Otherwise some browsers
+    // can bring the focused source link back into view after the destination jump.
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start", behavior: "auto" });
+  });
+});
 
 // ---------- Footer year ----------
 const yearNode = document.querySelector("#current-year");
