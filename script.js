@@ -4,7 +4,7 @@
  */
 const SITE_CONFIG = {
   formEndpoint: "", // Example: https://your-domain.in/api/callback-requests
-  whatsappNumber: "", // Digits only with country code. Example: 919876543210
+  whatsappNumber: "917774843561",
   whatsappDefaultMessage: "Hello KP Technologies, I would like to discuss a project.",
 };
 
@@ -86,6 +86,35 @@ document.querySelectorAll("[data-service]").forEach((button) => {
 document.querySelectorAll("[data-prefill]").forEach((link) => {
   link.addEventListener("click", () => selectService(link.dataset.prefill));
 });
+
+// ---------- Scroll-reveal animations ----------
+(function initScrollReveal() {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const targets = document.querySelectorAll(
+    ".section-heading, .solution-card, .solution-note, .detail-intro, .detail-capabilities, .cap-card, .client-logo-slot, .trust-grid article, .trust-bar, .testimonial-card, .innovation-step, .faq-list details"
+  );
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        obs.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
+  );
+
+  targets.forEach((el) => {
+    // Stagger siblings slightly so grids cascade in instead of popping at once.
+    const siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.transitionDelay = `${Math.min((siblings % 8) * 55, 330)}ms`;
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
+})();
 
 // ---------- Footer year ----------
 const yearNode = document.querySelector("#current-year");
