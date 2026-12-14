@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="144" viewBox="0 0 440 144" role="img" aria-labelledby="title desc">
+  <title id="title">Client logo slot 04</title>
+  <desc id="desc">Neutral placeholder. Replace this file with an approved client logo.</desc>
+  <rect width="440" height="144" rx="12" fill="#f8fafc"/>
+  <rect x="22" y="37" width="70" height="70" rx="13" fill="#e6f3fd" stroke="#c7e2f6"/>
+  <path d="M43 86V58h11l12 15 12-15h5v28H72V72L66 80h-1l-7-8v14z" fill="#008cf0" opacity=".9"/>
+  <text x="113" y="76" fill="#475569" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1.1">CLIENT LOGO 04</text>
+  <text x="114" y="98" fill="#94a3b8" font-family="Arial, sans-serif" font-size="13" letter-spacing="1.8">REPLACE WITH APPROVED BRAND</text>
+</svg>

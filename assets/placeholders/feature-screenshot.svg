@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="E-commerce feature screenshot image placeholder">
+  <rect width="720" height="480" fill="#f7fafc"/>
+  <rect x="16" y="16" width="688" height="448" rx="13" fill="none" stroke="#cbd8e4" stroke-width="2" stroke-dasharray="9 9"/>
+  <g transform="translate(360 174)" fill="none" stroke="#8aa5bc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-58" y="-45" width="116" height="90" rx="11"/>
+    <circle cx="26" cy="-17" r="9" fill="#cfeaff" stroke="none"/>
+    <path d="M-42 31l29-34 22 23 15-16 29 27"/>
+  </g>
+  <text x="360" y="280" text-anchor="middle" fill="#334b63" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="750" letter-spacing="1">ADD FEATURE SCREENSHOT</text>
+  <text x="360" y="314" text-anchor="middle" fill="#8496a8" font-family="Inter,Arial,sans-serif" font-size="15">Replace with the matching store or admin view.</text>
+  <text x="360" y="358" text-anchor="middle" fill="#008cf0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">assets / ecommerce-features / …</text>
+</svg>
