@@ -34,7 +34,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+/* In-page links use the browser's native instant jump: no smooth-scroll here and no
+   scripted scrolling in script.js, so a click moves the page exactly once.
+   scroll-padding-top keeps the target clear of the sticky header. */
+html { scroll-padding-top: 80px; }
 body {
   margin: 0;
   color: var(--ink);
@@ -441,10 +444,9 @@ p, li { text-wrap: pretty; }
 /* Fixed px cap (not %): percentage max-height collapses inside the auto grid row and lets tall logos overflow. */
 .client-logo-frame img {
   max-width: 180px; max-height: 76px; width: auto; height: auto; object-fit: contain;
-  filter: grayscale(1) opacity(.72);
-  transition: filter .25s ease, transform .25s ease;
+  transition: transform .25s ease;
 }
-.client-logo-slot:hover .client-logo-frame img { filter: none; transform: scale(1.04); }
+.client-logo-slot:hover .client-logo-frame img { transform: scale(1.04); }
 .client-meta {
   display: grid; gap: 1px;
   width: 100%; margin-top: 14px; padding-top: 12px;
@@ -571,7 +573,8 @@ p, li { text-wrap: pretty; }
 .testimonial-placeholder { margin: 18px 0 20px; color: #42556a; font-size: 14px; font-weight: 500; line-height: 1.6; letter-spacing: -.01em; }
 .testimonial-featured .testimonial-placeholder { font-size: 16px; }
 .testimonial-author { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid #e9eef4; }
-.testimonial-avatar { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #eaf5ff; color: #007acb; font-size: 11px; font-weight: 850; }
+.testimonial-avatar { flex: 0 0 32px; width: 32px; height: 32px; overflow: hidden; display: grid; place-items: center; border-radius: 50%; border: 1px solid #e1ecf5; background: #fff; }
+.testimonial-avatar img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
 .testimonial-author-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
 .testimonial-author-copy strong { color: #1b2a3d; font-size: 12px; }
 .testimonial-author-copy small { color: #8391a1; font-size: 10px; }
@@ -711,6 +714,23 @@ p, li { text-wrap: pretty; }
 .footer-brand-col p { max-width: 320px; margin: 14px 0 12px; color: #8fa1b6; font-size: 12px; line-height: 1.7; }
 .footer-location { display: inline-flex; align-items: center; gap: 7px; color: #91a4b9; font-size: 11px; }
 .footer-location i { width: 7px; height: 7px; border-radius: 50%; background: #1ea2ed; display: inline-block; }
+.footer-google {
+  display: flex; width: fit-content; align-items: center; gap: 10px;
+  margin-top: 16px; padding: 9px 14px 9px 10px;
+  border: 1px solid #22344a; border-radius: 10px;
+  background: #0d1a2c;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.footer-google:hover { border-color: #2f5f86; background: #112338; transform: translateY(-2px); }
+.footer-google-badge {
+  flex: 0 0 28px; width: 28px; height: 28px;
+  display: grid; place-items: center;
+  border-radius: 7px; background: #fff;
+  color: #4285f4; font-size: 16px; font-weight: 800; font-family: Arial, sans-serif;
+}
+.footer-google-copy { display: flex; flex-direction: column; gap: 1px; }
+.footer-google-copy strong { color: #e8f0f9; font-size: 12px; font-weight: 800; }
+.footer-google-copy small { color: #8097ad; font-size: 10.5px; }
 .footer-link-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .footer-link-col h2 { margin: 0 0 6px; color: #f0f5fa; font-size: 13px; font-weight: 800; }
 .footer-link-col a { color: #90a1b5; font-size: 12px; }
@@ -883,13 +903,6 @@ p, li { text-wrap: pretty; }
 .legal-main h2 { margin-top: 26px; margin-bottom: 8px; font-size: 18px; }
 .legal-main p, .legal-main li { color: #536579; font-size: 14px; line-height: 1.75; }
 .legal-notice { padding: 12px 14px; border: 1px solid #f4d58d; border-radius: 6px; background: #fffbeb; color: #785b21; font-size: 12px; }
-
-/* =========================================================================
-   Scroll-reveal (classes applied by script.js; skipped for reduced motion)
-   ========================================================================= */
-
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
-.reveal.in { opacity: 1; transform: none; }
 
 /* =========================================================================
    Reduced motion

@@ -1,10 +1,9 @@
 /*
  * KP Technologies — static site interactions.
- * Configure FORM_ENDPOINT and whatsappNumber before launch.
+ * Callback requests are delivered over WhatsApp to the business number below.
  */
 const SITE_CONFIG = {
-  formEndpoint: "", // Example: https://your-domain.in/api/callback-requests
-  whatsappNumber: "917774843561",
+  whatsappNumber: "917774843561", // Digits only, country code first.
   whatsappDefaultMessage: "Hello KP Technologies, I would like to discuss a project.",
 };
 
@@ -56,7 +55,7 @@ function initialiseWhatsAppLinks() {
     link.title = "WhatsApp contact is not configured yet. Use the callback form for now.";
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      callbackSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      callbackSection?.scrollIntoView({ block: "start" });
       if (setupNote) {
         setupNote.hidden = false;
         setupNote.focus({ preventScroll: true });
@@ -79,7 +78,7 @@ function selectService(service) {
 document.querySelectorAll("[data-service]").forEach((button) => {
   button.addEventListener("click", () => {
     selectService(button.dataset.service);
-    callbackSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    callbackSection?.scrollIntoView({ block: "start" });
   });
 });
 
@@ -87,34 +86,9 @@ document.querySelectorAll("[data-prefill]").forEach((link) => {
   link.addEventListener("click", () => selectService(link.dataset.prefill));
 });
 
-// ---------- Scroll-reveal animations ----------
-(function initScrollReveal() {
-  if (!("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const targets = document.querySelectorAll(
-    ".section-heading, .solution-card, .solution-note, .detail-intro, .detail-capabilities, .cap-card, .client-logo-slot, .trust-grid article, .trust-bar, .testimonial-card, .innovation-step, .faq-list details"
-  );
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        obs.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
-  );
-
-  targets.forEach((el) => {
-    // Stagger siblings slightly so grids cascade in instead of popping at once.
-    const siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-    el.style.transitionDelay = `${Math.min((siblings % 8) * 55, 330)}ms`;
-    el.classList.add("reveal");
-    observer.observe(el);
-  });
-})();
+// In-page navigation is fully native: instant anchor jumps, positioned by the CSS
+// scroll-padding-top offset. No smooth scrolling, no scripted scrolls, no hash
+// re-handling — one jump per click and nothing can move the page afterwards.
 
 // ---------- Footer year ----------
 const yearNode = document.querySelector("#current-year");
@@ -139,17 +113,28 @@ function getPayload(form) {
   return {
     name: String(data.get("name") || "").trim(),
     phone: `${countryCode} ${localNumber}`,
-    country_code: countryCode,
     service: String(data.get("service") || ""),
     preferred_call_time: String(data.get("call_time") || ""),
     brief: String(data.get("brief") || "").trim(),
-    consent: data.get("consent") === "on",
-    source: "KP Technologies website callback form",
   };
 }
 
+// Compose the message the lead sends to the business over WhatsApp.
+function buildCallbackMessage(payload) {
+  const lines = [
+    "*New callback request — KP Technologies*",
+    "",
+    `*Name:* ${payload.name}`,
+    `*Phone / WhatsApp:* ${payload.phone}`,
+    `*Service needed:* ${payload.service}`,
+    `*Preferred call time:* ${payload.preferred_call_time}`,
+  ];
+  if (payload.brief) lines.push(`*Requirement:* ${payload.brief}`);
+  return lines.join("\n");
+}
+
 if (callbackForm) {
-  callbackForm.addEventListener("submit", async (event) => {
+  callbackForm.addEventListener("submit", (event) => {
     event.preventDefault();
     feedback.hidden = true;
     feedback.classList.remove("error");
@@ -164,43 +149,24 @@ if (callbackForm) {
       return;
     }
 
-    const submitButton = callbackForm.querySelector("button[type='submit']");
-    const originalLabel = submitButton?.innerHTML;
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.textContent = "Submitting…";
-    }
-
-    try {
-      if (!SITE_CONFIG.formEndpoint) {
-        showFeedback(
-          "Your details look complete. This is a static-site preview, so the request has not been sent to KP Technologies yet. Connect a secure form endpoint in script.js before publishing to receive callback requests."
-        );
-        return;
-      }
-
-      const response = await fetch(SITE_CONFIG.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+    const businessNumber = String(SITE_CONFIG.whatsappNumber || "").replace(/\D/g, "");
+    if (businessNumber.length < 8 || businessNumber.length > 15) {
       showFeedback(
-        `Thank you, ${payload.name}. Your callback request has been submitted. The team will review your preferred slot (${payload.preferred_call_time}) and contact you to confirm a suitable time.`
-      );
-      callbackForm.reset();
-    } catch (error) {
-      console.error("Callback form submission failed:", error);
-      showFeedback(
-        "We could not submit your request right now. Please try again or contact the team through the contact details published on this website.",
+        "The WhatsApp number is not configured correctly. Please contact KP Technologies through another channel.",
         true
       );
-    } finally {
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.innerHTML = originalLabel || 'Call Me Back <span aria-hidden="true">↗</span>';
-      }
+      return;
     }
+
+    const message = buildCallbackMessage(payload);
+    const waUrl = `https://wa.me/${businessNumber}?text=${encodeURIComponent(message)}`;
+
+    // Open WhatsApp with the request pre-filled; the lead taps Send to deliver it.
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    showFeedback(
+      `Thanks, ${payload.name}. WhatsApp is opening with your request to KP Technologies — just tap Send there and the team will get back to you about your preferred slot (${payload.preferred_call_time}).`
+    );
+    callbackForm.reset();
   });
 }
