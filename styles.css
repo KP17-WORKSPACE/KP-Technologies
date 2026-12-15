@@ -844,7 +844,7 @@ p, li { text-wrap: pretty; }
   .form-heading h3 { font-size: 20px; }
   .form-row { grid-template-columns: 1fr 1fr; gap: 12px; }
 
-  .footer-main { grid-template-columns: 1.4fr 1fr; gap: 56px; padding-top: 48px; padding-bottom: 32px; }
+  .footer-main { grid-template-columns: 1.4fr .9fr 1fr; gap: 48px; padding-top: 48px; padding-bottom: 32px; }
   .footer-bottom span:nth-child(2) { display: inline; }
   .footer-bottom a { margin-left: 0; }
 }
