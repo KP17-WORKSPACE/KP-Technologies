@@ -4,6 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("kp-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
   <title>KP Technologies | E-Commerce, ERP, CRM, HRMS &amp; Custom Software</title>
   <meta name="description"
     content="KP Technologies builds practical e-commerce, ERP, CRM, HRMS, websites and startup MVPs for businesses in India and worldwide.">
@@ -21,17 +23,19 @@
     <div class="wrap nav-in">
       <a class="logo" href="#top" aria-label="KP Technologies home"><svg width="26" height="26" viewBox="0 0 26 26"
           aria-hidden="true">
-          <path d="M13 2 23 8v10l-10 6L3 18V8z" fill="none" stroke="#10B981" stroke-width="2" />
-          <path d="M9 8v10M9 13l6-5M9 13l6 5" stroke="#38BDF8" stroke-width="2" fill="none" />
+          <path d="M13 2 23 8v10l-10 6L3 18V8z" fill="none" class="lg1" stroke-width="2" />
+          <path d="M9 8v10M9 13l6-5M9 13l6 5" class="lg2" stroke-width="2" fill="none" />
         </svg>KP Technologies</a>
       <nav class="links" aria-label="Main">
         <div class="dd"><button class="lk" aria-haspopup="true">Solutions ▾</button>
-          <div class="menu" id="menu"></div>
+          <div class="menu" id="menu"><a href="#sol-ecommerce">E-Commerce Platforms</a><a href="#sol-erp">ERP
+              Systems</a><a href="#sol-crm">CRM Software</a><a href="#sol-hrms">HRMS Portals</a><a
+              href="#sol-websites">Custom Websites</a><a href="#sol-startup">Startup MVPs</a></div>
         </div>
         <a class="lk" href="#build">What we build</a><a class="lk" href="#clients">Clients</a><a class="lk"
           href="#process">Process</a><a class="lk" href="#testimonials">Testimonials</a>
       </nav>
-      <div class="acts"><a class="btn ghost sm" data-wa>WhatsApp</a><a class="btn pri sm" href="#callback">Get a Call
+      <div class="acts"><button class="tg" id="theme" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn ghost sm" data-wa>WhatsApp</a><a class="btn pri sm" href="#callback">Get a Call
           Back ↗</a></div>
     </div>
   </header>
@@ -75,7 +79,26 @@
         <p class="mono idx">01 / 06</p>
         <h2>What are you <br><em>looking to build?</em></h2>
         <p class="sub">Pick the problem closest to yours. We’ll show you the solution.</p>
-        <div class="grid3" id="needs"></div>
+        <div class="grid3" id="needs">
+          <a class="card need glow rv" href="#sol-ecommerce"><span class="ic" aria-hidden="true">🛒</span>
+            <h3>Start selling online</h3><span>E-Commerce platform</span>
+          </a>
+          <a class="card need glow rv" href="#sol-erp"><span class="ic" aria-hidden="true">🏭</span>
+            <h3>Connect daily operations</h3><span>ERP &amp; business management</span>
+          </a>
+          <a class="card need glow rv" href="#sol-crm"><span class="ic" aria-hidden="true">📇</span>
+            <h3>Organise leads &amp; follow-ups</h3><span>CRM &amp; sales workflows</span>
+          </a>
+          <a class="card need glow rv" href="#sol-hrms"><span class="ic" aria-hidden="true">👥</span>
+            <h3>Simplify team &amp; HR work</h3><span>HRMS &amp; employee portal</span>
+          </a>
+          <a class="card need glow rv" href="#sol-websites"><span class="ic" aria-hidden="true">🌐</span>
+            <h3>Build a site that converts</h3><span>Corporate, product or campaign site</span>
+          </a>
+          <a class="card need glow rv" href="#sol-startup"><span class="ic" aria-hidden="true">💡</span>
+            <h3>Turn an idea into a product</h3><span>MVP &amp; process innovation</span>
+          </a>
+        </div>
         <p class="help">Not sure which one fits? Tell us your goal in plain words <a class="tl" data-wa>Chat with our
             team</a></p>
       </div>
@@ -85,7 +108,101 @@
       <div class="wrap">
         <p class="mono idx">01 / WHAT WE BUILD</p>
         <h2>The systems your business <br><em>actually needs.</em></h2>
-        <div class="grid3" id="svc"></div>
+        <div class="grid3" id="svc">
+          <article class="card svc glow rv">
+            <div class="ph16"><img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                alt="Online shopping checkout" loading="lazy"><span class="mono">S-01</span></div>
+            <div class="svc-b">
+              <h3>E-Commerce Platforms</h3>
+              <p>Sell online with a store your customers trust.</p>
+              <ul class="ticks">
+                <li>B2C and B2B storefronts</li>
+                <li>Catalogue, variants and filters</li>
+                <li>Cart, UPI and payment gateway</li>
+                <li>Inventory, orders and accounts</li>
+              </ul><a class="tl" data-wa="Hi KP Technologies, I would like to discuss E-Commerce Platforms.">Discuss
+                E-Commerce ↗</a>
+            </div>
+          </article>
+          <article class="card svc glow rv">
+            <div class="ph16"><img
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                alt="Warehouse operations" loading="lazy"><span class="mono">S-02</span></div>
+            <div class="svc-b">
+              <h3>ERP Systems</h3>
+              <p>One system for stock, purchase, billing and branches.</p>
+              <ul class="ticks">
+                <li>Inventory and warehouse</li>
+                <li>Purchase and vendor management</li>
+                <li>Billing, invoices and accounts</li>
+                <li>Multi-branch reports</li>
+              </ul><a class="tl" data-wa="Hi KP Technologies, I would like to discuss ERP Systems.">Discuss ERP ↗</a>
+            </div>
+          </article>
+          <article class="card svc glow rv">
+            <div class="ph16"><img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                alt="Team collaborating" loading="lazy"><span class="mono">S-03</span></div>
+            <div class="svc-b">
+              <h3>CRM Software</h3>
+              <p>Never lose a lead or forget a follow-up.</p>
+              <ul class="ticks">
+                <li>Lead capture and assignment</li>
+                <li>Pipeline and reminders</li>
+                <li>Sales tracking</li>
+                <li>Conversion dashboards</li>
+              </ul><a class="tl" data-wa="Hi KP Technologies, I would like to discuss CRM Software.">Discuss CRM ↗</a>
+            </div>
+          </article>
+          <article class="card svc glow rv">
+            <div class="ph16"><img
+                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                alt="Colleagues at work" loading="lazy"><span class="mono">S-04</span></div>
+            <div class="svc-b">
+              <h3>HRMS Portals</h3>
+              <p>Attendance, leave and payroll inputs in one place.</p>
+              <ul class="ticks">
+                <li>Attendance and leave</li>
+                <li>Payroll inputs and records</li>
+                <li>Onboarding and documents</li>
+                <li>Roles, approvals and reports</li>
+              </ul><a class="tl" data-wa="Hi KP Technologies, I would like to discuss HRMS Portals.">Discuss HRMS ↗</a>
+            </div>
+          </article>
+          <article class="card svc glow rv">
+            <div class="ph16"><img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                alt="Web development workspace" loading="lazy"><span class="mono">S-05</span></div>
+            <div class="svc-b">
+              <h3>Custom &amp; Promotional Websites</h3>
+              <p>Fast, clear websites that turn visitors into enquiries.</p>
+              <ul class="ticks">
+                <li>Corporate and product sites</li>
+                <li>Campaign landing pages</li>
+                <li>SEO and responsive UI</li>
+                <li>Forms, analytics and CMS</li>
+              </ul><a class="tl" data-wa="Hi KP Technologies, I would like to discuss Custom Websites.">Discuss Websites
+                ↗</a>
+            </div>
+          </article>
+          <article class="card svc glow rv">
+            <div class="ph16"><img
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                alt="Startup team planning" loading="lazy"><span class="mono">S-06</span></div>
+            <div class="svc-b">
+              <h3>Startup Idea &amp; Innovation</h3>
+              <p>Test your idea with a real product, not a pitch deck.</p>
+              <ul class="ticks">
+                <li>MVP planning</li>
+                <li>Prototype and architecture</li>
+                <li>Workflow automation</li>
+                <li>Integrations and deployment</li>
+              </ul><a class="tl" data-wa="Hi KP Technologies, I would like to discuss Startup MVPs.">Discuss Startup
+                ↗</a>
+            </div>
+          </article>
+        </div>
         <div class="banner rv">
           <div>
             <h3>One platform or connected <em>modules?</em></h3>
@@ -102,7 +219,170 @@
       <div class="wrap">
         <p class="mono idx">02 / SOLUTIONS</p>
         <h2>Six solutions. <br><em>Each one built around how you work.</em></h2>
-        <div id="sols"></div>
+        <div id="sols">
+          <article class="sol rv" id="sol-ecommerce">
+            <div>
+              <p class="mono idx">01</p>
+              <h3>E-Commerce <em>Platform</em></h3>
+              <p>Sell online with a store your customers trust.</p>
+              <ul class="caps ticks">
+                <li>Storefront design</li>
+                <li>Catalogue and variants</li>
+                <li>Search and filters</li>
+                <li>Cart and checkout</li>
+                <li>UPI and gateways</li>
+                <li>Inventory sync</li>
+                <li>Order tracking</li>
+                <li>Accounts and GST</li>
+              </ul><a class="btn sec sm" href="#callback" data-pick="E-Commerce Platforms">Discuss E-Commerce ↗</a>
+            </div>
+            <div class="vis tilt">
+              <div class="frame"><img
+                  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                  alt="E-Commerce Platform" loading="lazy">
+                <div class="scrim"></div>
+                <div class="fl"><b>Choose size</b>
+                  <div class="chips"><i>S</i><i class="on">M</i><i>L</i></div><span class="ok">₹ UPI Checkout
+                    Paid</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="sol rv" id="sol-erp">
+            <div>
+              <p class="mono idx">02</p>
+              <h3>ERP <em>System</em></h3>
+              <p>One system for stock, purchase, billing and branches.</p>
+              <ul class="caps ticks">
+                <li>Stock control</li>
+                <li>Warehouse movement</li>
+                <li>Purchase orders</li>
+                <li>Vendor records</li>
+                <li>GST invoices</li>
+                <li>Accounts</li>
+                <li>Branch reports</li>
+                <li>User roles</li>
+              </ul><a class="btn sec sm" href="#callback" data-pick="ERP Systems">Discuss ERP ↗</a>
+            </div>
+            <div class="vis tilt">
+              <div class="frame"><img
+                  src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                  alt="ERP System" loading="lazy">
+                <div class="scrim"></div>
+                <div class="fl"><b>Warehouse Stock Synced</b><small>Pune · 1,240 items</small><br><span class="ok">GST
+                    Invoice #2041 Synced</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="sol rv" id="sol-crm">
+            <div>
+              <p class="mono idx">03</p>
+              <h3>CRM <em>Software</em></h3>
+              <p>Never lose a lead or forget a follow-up.</p>
+              <ul class="caps ticks">
+                <li>Lead capture</li>
+                <li>Auto assignment</li>
+                <li>Pipeline stages</li>
+                <li>Follow-up reminders</li>
+                <li>Quotes and proposals</li>
+                <li>Sales tracking</li>
+                <li>Conversion reports</li>
+                <li>Team dashboards</li>
+              </ul><a class="btn sec sm" href="#callback" data-pick="CRM Software">Discuss CRM ↗</a>
+            </div>
+            <div class="vis tilt">
+              <div class="frame"><img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                  alt="CRM Software" loading="lazy">
+                <div class="scrim"></div>
+                <div class="fl"><b>Pipeline Stage</b>
+                  <div class="mini"><span>Lead</span><span>Proposal</span><span class="won">Won ✓</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="sol rv" id="sol-hrms">
+            <div>
+              <p class="mono idx">04</p>
+              <h3>HRMS <em>Portal</em></h3>
+              <p>Attendance, leave and payroll inputs in one place.</p>
+              <ul class="caps ticks">
+                <li>Attendance</li>
+                <li>Leave requests</li>
+                <li>Payroll inputs</li>
+                <li>Payroll records</li>
+                <li>Onboarding</li>
+                <li>Document storage</li>
+                <li>Approval flows</li>
+                <li>HR reports</li>
+              </ul><a class="btn sec sm" href="#callback" data-pick="HRMS Portals">Discuss HRMS ↗</a>
+            </div>
+            <div class="vis tilt">
+              <div class="frame"><img
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                  alt="HRMS Portal" loading="lazy">
+                <div class="scrim"></div>
+                <div class="fl"><b>Leave request · 2 days</b><small>Anita S. · Mar
+                    12–13</small><br><button>Approve</button><button>Reject</button></div>
+              </div>
+            </div>
+          </article>
+          <article class="sol rv" id="sol-websites">
+            <div>
+              <p class="mono idx">05</p>
+              <h3>Custom <em>Websites</em></h3>
+              <p>Fast, clear websites that turn visitors into enquiries.</p>
+              <ul class="caps ticks">
+                <li>Corporate sites</li>
+                <li>Product pages</li>
+                <li>Landing pages</li>
+                <li>Mobile-first design</li>
+                <li>SEO basics</li>
+                <li>Contact forms</li>
+                <li>Analytics setup</li>
+                <li>Easy content editing</li>
+              </ul><a class="btn sec sm" href="#callback" data-pick="Custom &amp; Promotional Websites">Discuss Websites
+                ↗</a>
+            </div>
+            <div class="vis tilt">
+              <div class="frame"><img
+                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                  alt="Custom Websites" loading="lazy">
+                <div class="scrim"></div>
+                <div class="fl"><b>Performance <span class="ok">98</span></b><small>Mobile · Tablet · Desktop</small>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="sol rv" id="sol-startup">
+            <div>
+              <p class="mono idx">06</p>
+              <h3>Startup Idea &amp; <em>Innovation</em></h3>
+              <p>Test your idea with a real product, not a pitch deck.</p>
+              <ul class="caps ticks">
+                <li>Idea validation</li>
+                <li>MVP planning</li>
+                <li>Prototype</li>
+                <li>Architecture</li>
+                <li>Workflow automation</li>
+                <li>API integrations</li>
+                <li>Deployment</li>
+                <li>Post-launch support</li>
+              </ul><a class="btn sec sm" href="#callback" data-pick="Startup Idea &amp; Innovation">Discuss Startup
+                ↗</a>
+            </div>
+            <div class="vis tilt">
+              <div class="frame"><img
+                  src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
+                  alt="Startup Innovation" loading="lazy">
+                <div class="scrim"></div>
+                <div class="fl"><b>Idea → Prototype → <span class="ok">Live MVP</span></b>
+                  <div class="mini"><span class="won">✓</span><span class="won">✓</span><span>3</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -203,7 +483,46 @@
           <div class="cta"><a class="btn sec" href="#callback">Ask our team ↗</a><a class="tl" data-wa>Chat on
               WhatsApp</a></div>
         </div>
-        <div id="acc" class="acc"></div>
+        <div id="acc" class="acc">
+          <div><button aria-expanded="false" aria-controls="a0" id="q0">How long does a project usually take?</button>
+            <div class="pn" id="a0" role="region" aria-labelledby="q0">
+              <p>A focused website or MVP often takes 3–6 weeks. ERP, CRM or e-commerce builds usually run 6–14 weeks
+                depending on scope. You get a clear timeline with milestones before we start.</p>
+            </div>
+          </div>
+          <div><button aria-expanded="false" aria-controls="a1" id="q1">Do you build custom software or use ready-made
+              modules?</button>
+            <div class="pn" id="a1" role="region" aria-labelledby="q1">
+              <p>Both. We reuse proven modules where they fit and build custom parts where your workflow is different,
+                so you don’t pay for what you don’t need.</p>
+            </div>
+          </div>
+          <div><button aria-expanded="false" aria-controls="a2" id="q2">Can you connect ERP, CRM, HRMS and
+              e-commerce?</button>
+            <div class="pn" id="a2" role="region" aria-labelledby="q2">
+              <p>Yes. We can scope a single solution or plan connected modules so sales, inventory, finance and people
+                data stay in sync.</p>
+            </div>
+          </div>
+          <div><button aria-expanded="false" aria-controls="a3" id="q3">How quickly will someone call me back?</button>
+            <div class="pn" id="a3" role="region" aria-labelledby="q3">
+              <p>We aim to call within one working day, in the time slot you choose in the form.</p>
+            </div>
+          </div>
+          <div><button aria-expanded="false" aria-controls="a4" id="q4">Do you provide support after launch?</button>
+            <div class="pn" id="a4" role="region" aria-labelledby="q4">
+              <p>Yes. We offer monitoring, fixes and improvements through support plans, or on request as your needs
+                grow.</p>
+            </div>
+          </div>
+          <div><button aria-expanded="false" aria-controls="a5" id="q5">Can I start with a smaller budget or
+              subscription model?</button>
+            <div class="pn" id="a5" role="region" aria-labelledby="q5">
+              <p>Yes. We can plan a phased build, starting with the most important module, or an ongoing subscription.
+                We’ll discuss options on the call.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -226,6 +545,13 @@
                 required></span></label>
           <label>What do you need? *<select name="need" required>
               <option value="">Select one</option>
+              <option value="E-Commerce Platforms">E-Commerce Platforms</option>
+              <option value="ERP Systems">ERP Systems</option>
+              <option value="CRM Software">CRM Software</option>
+              <option value="HRMS Portals">HRMS Portals</option>
+              <option value="Custom &amp; Promotional Websites">Custom &amp; Promotional Websites</option>
+              <option value="Startup Idea &amp; Innovation">Startup Idea &amp; Innovation</option>
+              <option value="Not sure yet">Not sure yet</option>
             </select></label>
           <label>Preferred call time *<select name="time" required>
               <option value="">Select a slot</option>
@@ -256,7 +582,14 @@
       </div>
       <div>
         <p class="mono idx">SOLUTIONS</p>
-        <ul id="flinks"></ul>
+        <ul id="flinks">
+          <li><a href="#sol-ecommerce">E-Commerce Platforms</a></li>
+          <li><a href="#sol-erp">ERP Systems</a></li>
+          <li><a href="#sol-crm">CRM Software</a></li>
+          <li><a href="#sol-hrms">HRMS Portals</a></li>
+          <li><a href="#sol-websites">Custom Websites</a></li>
+          <li><a href="#sol-startup">Startup MVPs</a></li>
+        </ul>
       </div>
       <div>
         <h3>Let’s make the next step <em>clear.</em></h3><a class="btn pri" href="#callback">Get a Call Back ↗</a>
