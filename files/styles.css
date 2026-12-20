@@ -11,19 +11,19 @@
     --soft: #bdc6cd;
     --ln: rgba(255, 255, 255, .09);
     --line-bright: rgba(255, 255, 255, .15);
-    --em: #10b981;
-    --em2: #34d399;
-    --cy: #38bdf8;
+    --em: #0091FF;
+    --em2: #51b3ff;
+    --cy: #0091FF;
     --r: 13px;
     --sans: 'Plus Jakarta Sans', sans-serif;
     --mono: 'JetBrains Mono', monospace;
-    --ok: #10b981;
+    --ok: #0091FF;
     --on-em: #04110c;
-    --tx-em: #34d399;
-    --pri-h: #10b981;
-    --sh-pri: 0 8px 28px rgba(16, 185, 129, .35);
-    --h1-grad: linear-gradient(100deg, #e9f2f2 0%, #8da5a8 45%, #42c99a 100%);
-    --h2em: #8c9ba5;
+    --tx-em: #67bdff;
+    --pri-h: #0078d4;
+    --sh-pri: 0 8px 28px rgba(0, 145, 255, .35);
+    --h1-grad: linear-gradient(100deg, #8bd0ff 0%, #0091FF 100%);
+    --h2em: #51b3ff;
     --nav-bg: rgba(8, 9, 12, .72);
     --lk: #aeb9c0;
     --hov: rgba(255, 255, 255, .07);
@@ -75,16 +75,16 @@
     --soft: #475569;
     --ln: rgba(15, 31, 61, .10);
     --line-bright: rgba(15, 31, 61, .18);
-    --em: #1d4ed8;
-    --em2: #1e40af;
+    --em: #0091FF;
+    --em2: #0076d1;
     --cy: #0284c7;
-    --ok: #047857;
-    --on-em: #fff;
-    --tx-em: #1d4ed8;
-    --pri-h: #1e40af;
-    --sh-pri: 0 8px 28px rgba(29, 78, 216, .32);
-    --h1-grad: linear-gradient(100deg, #0f1f3d 0%, #1d4ed8 65%, #0ea5e9 100%);
-    --h2em: #64748b;
+    --ok: #0091FF;
+    --on-em: #ffffff;
+    --tx-em: #006fbd;
+    --pri-h: #0078d4;
+    --sh-pri: 0 8px 28px rgba(0, 145, 255, .3);
+    --h1-grad: linear-gradient(100deg, #0091FF 0%, #0068e6 100%);
+    --h2em: #006fbd;
     --nav-bg: rgba(255, 255, 255, .88);
     --lk: #475569;
     --hov: rgba(15, 31, 61, .05);
@@ -381,6 +381,9 @@ p {
     height: 42px;
     object-fit: contain;
     object-position: left center
+}
+:root[data-theme=dark] .logo img {
+    content: url("../assets/logo-white.png")
 }
 
 .footer-logo {
@@ -960,7 +963,10 @@ p {
     width: min(100%, 210px);
     object-fit: contain;
     object-position: left center;
-    margin-bottom: .8rem
+    margin-bottom: .8rem;
+    padding: .5rem .65rem;
+    border-radius: 8px;
+    background: #fff
 }
 
 .client-url {
