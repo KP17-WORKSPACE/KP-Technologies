@@ -1526,10 +1526,12 @@ p {
   .ph16{padding:6px}
   .ph16 img{border-radius:10px}
   .sol .frame img{border-radius:10px}
-  body{color:#182433}
-  .lead,.svc-b p,.sol>div>p:not(.mono),.mut{color:#39485b}
-  .sol h2,.sol h3{color:#101b2b}
-  #solutions h2{color:#101b2b;text-shadow:none;filter:none}
+  /* Keep mobile text tied to the active theme. The previous fixed navy colors
+     made projects and solutions unreadable against dark cards/backgrounds. */
+  body{color:var(--tx)}
+  .lead,.svc-b p,.sol>div>p:not(.mono),.mut{color:var(--mut)}
+  .sol h2,.sol h3{color:var(--wh)}
+  #solutions h2{color:var(--wh);text-shadow:none;filter:none}
   .svc .ph16{aspect-ratio:16/9}
   .nav-in{min-height:58px;gap:.5rem}
   .logo img{width:118px;height:32px}
