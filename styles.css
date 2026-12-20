@@ -7,8 +7,8 @@
     --panel2: #131a21;
     --tx: #eef3f5;
     --wh: #eef3f5;
-    --mut: #919da8;
-    --soft: #bdc6cd;
+    --mut: #c0cad3;
+    --soft: #d0d8df;
     --ln: rgba(255, 255, 255, .09);
     --line-bright: rgba(255, 255, 255, .15);
     --em: #0091FF;
@@ -32,7 +32,7 @@
     --menu-hov: rgba(16, 185, 129, .12);
     --sh-menu: 0 20px 50px rgba(0, 0, 0, .5);
     --mesh: #fff;
-    --lead: #a3afb7;
+    --lead: #c4cdd5;
     --pill-bg: rgba(255, 255, 255, .03);
     --sh-frame: 0 40px 80px rgba(0, 0, 0, .55);
     --img-bg: linear-gradient(135deg, #16202b, #0d1117);
@@ -69,10 +69,10 @@
     --bg2: #f4f7fb;
     --panel: #ffffff;
     --panel2: #f8fafc;
-    --tx: #1f2937;
+    --tx: #172334;
     --wh: #0f1f3d;
-    --mut: #465468;
-    --soft: #475569;
+    --mut: #344256;
+    --soft: #344256;
     --ln: rgba(15, 31, 61, .10);
     --line-bright: rgba(15, 31, 61, .18);
     --em: #0091FF;
@@ -93,7 +93,7 @@
     --menu-hov: rgba(29, 78, 216, .08);
     --sh-menu: 0 20px 50px rgba(15, 31, 61, .14);
     --mesh: #0f1f3d;
-    --lead: #475569;
+    --lead: #344256;
     --pill-bg: #f4f7fb;
     --sh-frame: 0 30px 60px rgba(15, 31, 61, .14);
     --img-bg: linear-gradient(135deg, #e8eef8, #f4f7fb);
@@ -136,7 +136,7 @@ html {
 }
 
 body {
-    font: 400 16px/1.6 var(--sans);
+    font: 500 16px/1.6 var(--sans);
     background: var(--bg);
     color: var(--tx);
     -webkit-font-smoothing: auto;
@@ -163,7 +163,7 @@ h3 {
     color: var(--wh);
     letter-spacing: -.04em;
     line-height: 1.12;
-    font-weight: 600
+    font-weight: 700
 }
 
 h1 {
@@ -287,8 +287,8 @@ p {
     justify-content: center;
     min-height: 48px;
     padding: 0 1.4rem;
-    border-radius: 7px;
-    font-weight: 700;
+    border-radius: 0;
+    font-weight: 750;
     font-size: 14px;
     border: 1px solid transparent;
     cursor: pointer;
@@ -1454,7 +1454,7 @@ p {
 }
 
 /* Contact choices, balanced client marks, and compact mobile hierarchy. */
-.btn{border-radius:5px}
+.btn,.btn.sm,.hero-cta .btn,.acts .btn,.dialog-actions .btn{border-radius:0}
 #clients .grid3{align-items:stretch}
 .client{align-items:center;text-align:center}
 .client-logo{box-sizing:border-box;width:100%;height:104px;padding:14px 20px;object-fit:contain;object-position:center;background:#fff;border-radius:8px}
@@ -1508,7 +1508,7 @@ p {
 }
 @media (max-width:768px){
   /* Give screenshots more space on phones and remove controls/cards that cover their UI. */
-  .hero .tabs{display:none}
+  .hero .stage{display:none}
   .vis .fl{display:none}
   .sol .frame,.stage > .frame{aspect-ratio:16/10;padding:6px;border-radius:16px}
   .ph16{padding:6px}
