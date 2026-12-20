@@ -69,9 +69,9 @@
     --bg2: #f4f7fb;
     --panel: #ffffff;
     --panel2: #f8fafc;
-    --tx: #334155;
+    --tx: #1f2937;
     --wh: #0f1f3d;
-    --mut: #5b6b7f;
+    --mut: #465468;
     --soft: #475569;
     --ln: rgba(15, 31, 61, .10);
     --line-bright: rgba(15, 31, 61, .18);
@@ -139,7 +139,7 @@ body {
     font: 400 16px/1.6 var(--sans);
     background: var(--bg);
     color: var(--tx);
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: auto;
     overflow-x: hidden
 }
 
@@ -611,6 +611,34 @@ p {
     background: #f4f7fb
 }
 
+/* Project previews are product screenshots; keep the full interface visible inside a clean device-like bezel. */
+.vis .frame {
+    padding: 9px;
+    background: linear-gradient(145deg, #182536, #0b1220);
+    border: 1px solid #34445a;
+    border-radius: 22px;
+    box-shadow: 0 18px 44px rgba(15, 31, 61, .2);
+}
+
+.vis .frame img {
+    border-radius: 13px;
+    border: 1px solid rgba(15, 31, 61, .12);
+}
+
+/* Keep the hero preview and service screenshots consistent with the solution device frames. */
+.stage > .frame {
+    padding: 10px;
+    background: linear-gradient(145deg, #182536, #0b1220);
+    border: 1px solid #34445a;
+    border-radius: 22px;
+    box-shadow: 0 18px 44px rgba(15, 31, 61, .2);
+}
+
+.stage > .frame img {
+    border-radius: 13px;
+    border: 1px solid rgba(15, 31, 61, .12);
+}
+
 .scrim {
     position: absolute;
     inset: 0;
@@ -764,14 +792,18 @@ p {
 .ph16 {
     position: relative;
     aspect-ratio: 16/10;
-    background: #f4f7fb
+    padding: 9px;
+    background: linear-gradient(145deg, #182536, #0b1220);
+    border-bottom: 1px solid #34445a;
 }
 
 .ph16 img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: #f4f7fb
+    background: #f4f7fb;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px;
 }
 
 .ph16::after {
@@ -1475,6 +1507,18 @@ p {
   .testimonial-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}
 }
 @media (max-width:768px){
+  /* Give screenshots more space on phones and remove controls/cards that cover their UI. */
+  .hero .tabs{display:none}
+  .vis .fl{display:none}
+  .sol .frame,.stage > .frame{aspect-ratio:16/10;padding:6px;border-radius:16px}
+  .ph16{padding:6px}
+  .ph16 img{border-radius:10px}
+  .sol .frame img{border-radius:10px}
+  body{color:#182433}
+  .lead,.svc-b p,.sol>div>p:not(.mono),.mut{color:#39485b}
+  .sol h2,.sol h3{color:#101b2b}
+  #solutions h2{color:#101b2b;text-shadow:none;filter:none}
+  .svc .ph16{aspect-ratio:16/9}
   .nav-in{min-height:58px;gap:.5rem}
   .logo img{width:118px;height:32px}
   .acts{gap:.4rem}
