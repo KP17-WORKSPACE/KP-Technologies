@@ -1088,15 +1088,6 @@ p {
     background: #fff;
 }
 
-.review-avatar {
-    width: 48px;
-    height: 48px;
-    flex: none;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid var(--ln)
-}
-
 .wa-icon {
     display: inline-block;
     width: 1.15em;
@@ -1487,7 +1478,7 @@ p {
 .quote-featured{padding:2rem;background:linear-gradient(145deg,var(--card-bg),var(--bg2));border-color:var(--quote-bd)}
 .testimonial-side .quote{padding:1.35rem;gap:.8rem}
 .testimonial-side .quote blockquote{font-size:.94rem;line-height:1.6}
-.quote figcaption img{background:#fff;padding:5px}
+.quote figcaption img{background:#fff;padding:5px;object-fit:contain;border-radius:7px}
 .hf{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem}
 .hf small{line-height:1.45;color:var(--mut)}
 .contact-dialog{position:fixed;inset:0;margin:auto;width:min(460px,calc(100% - 2rem));padding:2rem;border:1px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--tx);box-shadow:0 24px 80px rgba(0,0,0,.28)}
@@ -1574,7 +1565,7 @@ p {
   .testimonial-side .quote{padding:1.1rem}
   .quote blockquote,.testimonial-side .quote blockquote{font-size:15px;line-height:1.65}
   .quote figcaption span{font-size:12px}
-  .review-avatar{width:42px;height:42px}
+  .review-avatar{width:48px;height:48px;flex-basis:48px}
   .card{padding:1.2rem}
   .form{padding:1.25rem}
 }
