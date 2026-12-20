@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-label="Project screenshot thumbnail placeholder">
+  <rect width="600" height="380" fill="#f7fafc"/>
+  <rect x="12" y="12" width="576" height="356" rx="12" fill="none" stroke="#cbd8e4" stroke-width="2" stroke-dasharray="8 8"/>
+  <g transform="translate(300 145)" fill="none" stroke="#8aa5bc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-49" y="-39" width="98" height="78" rx="10"/>
+    <circle cx="22" cy="-15" r="8" fill="#cfeaff" stroke="none"/>
+    <path d="M-35 25l25-29 19 20 13-13 24 22"/>
+  </g>
+  <text x="300" y="238" text-anchor="middle" fill="#334b63" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="750">ADD SCREENSHOT</text>
+  <text x="300" y="266" text-anchor="middle" fill="#8496a8" font-family="Inter,Arial,sans-serif" font-size="13">Replace with a real project view</text>
+</svg>
