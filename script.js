@@ -4,9 +4,9 @@
   const $ = selector => document.querySelector(selector);
 
   const slides = [
-    { label: '01 E-Commerce', src: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=75', alt: 'E-Commerce Platforms', card: '<b>Order confirmed</b><small>UPI checkout · Order #1082 · ₹4,990</small>' },
-    { label: '02 ERP', src: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=75', alt: 'ERP Systems', card: '<b>Warehouse stock synced</b><small>Stock updated across 3 branches</small>' },
-    { label: '03 CRM', src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=75', alt: 'CRM Software', card: '<b>New lead assigned</b><small>Rohit M. · Follow-up 4:30 pm</small>' }
+    { label: '01 E-Commerce', src: 'assets/projects/ecommerce.png', alt: 'E-Commerce Platforms', card: '<b>Order confirmed</b><small>UPI checkout · Order #1082 · ©4,990</small>' },
+    { label: '02 ERP', src: 'assets/projects/erp.png', alt: 'ERP Systems', card: '<b>Warehouse stock synced</b><small>Stock updated across 3 branches</small>' },
+    { label: '03 CRM', src: 'assets/projects/crm.png', alt: 'CRM Software', card: '<b>New lead assigned</b><small>Rohit M. · Follow-up 4:30 pm</small>' }
   ];
 
   document.querySelectorAll('[data-wa]').forEach(link => {
@@ -59,7 +59,7 @@
     const approve = event.target.closest('.fl button');
     if (approve) {
       const infoCard = approve.closest('.fl');
-      infoCard.innerHTML = `<b class="ok">${approve.textContent === 'Approve' ? 'Approved ✓' : 'Rejected'}</b><small>Anita S. notified</small>`;
+      infoCard.innerHTML = `<b class="ok">${approve.textContent === 'Approve' ? 'Approved ₹' : 'Rejected'}</b><small>Anita S. notified</small>`;
     }
   });
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
