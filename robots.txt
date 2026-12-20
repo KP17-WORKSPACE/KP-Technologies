@@ -1,10 +1,8 @@
-# robots.txt — KP Technologies
-# Replace the sitemap host with your production domain before launch.
-
+﻿# robots.txt — KP Technologies
 User-agent: *
 Allow: /
 
 # Keep demo/sandbox environments out of the index (they live on their own subdomains;
 # add Disallow rules here if any demo paths are ever served from this domain).
 
-Sitemap: https://www.kptechnologies.com/sitemap.xml
+Sitemap: https://kptechnologies.org/sitemap.xml

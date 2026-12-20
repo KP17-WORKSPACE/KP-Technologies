@@ -383,7 +383,7 @@ p {
     object-position: left center
 }
 :root[data-theme=dark] .logo img {
-    content: url("../assets/logo-white.png")
+    content: url("https://kptechnologies.org/assets/logo-white.png")
 }
 
 .footer-logo {

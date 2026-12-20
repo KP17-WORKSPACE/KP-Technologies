@@ -1,188 +1,121 @@
-/*
- * KP Technologies — static site interactions.
- * Callback requests are delivered over WhatsApp to the business number below.
- */
-const SITE_CONFIG = {
-  whatsappNumber: "917774843561", // Digits only, country code first.
-  whatsappDefaultMessage: "Hello KP Technologies, I would like to discuss a project.",
-};
+(() => {
+  const WA = '917774843561';
+  const wa = message => `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
+  const $ = selector => document.querySelector(selector);
 
-// ---------- Mobile navigation ----------
-const menuToggle = document.querySelector(".menu-toggle");
-const primaryNavigation = document.querySelector("#primary-navigation");
-
-if (menuToggle && primaryNavigation) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-    primaryNavigation.classList.toggle("is-open", !isOpen);
-  });
-
-  primaryNavigation.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
-      primaryNavigation.classList.remove("is-open");
-    });
-  });
-}
-
-// ---------- WhatsApp links ----------
-const serviceSelect = document.querySelector("#service");
-const callbackSection = document.querySelector("#callback");
-
-function initialiseWhatsAppLinks() {
-  const phone = String(SITE_CONFIG.whatsappNumber || "").replace(/\D/g, "");
-  const phoneIsValid = phone.length >= 8 && phone.length <= 15;
-  const setupNote = document.querySelector("#whatsapp-setup-note");
-
-  document.querySelectorAll("[data-whatsapp]").forEach((link) => {
-    const message = link.dataset.whatsappMessage || SITE_CONFIG.whatsappDefaultMessage;
-
-    if (phoneIsValid) {
-      link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.removeAttribute("data-whatsapp-unconfigured");
-      link.removeAttribute("title");
-      return;
-    }
-
-    // No real number yet → fall back to the callback form.
-    link.href = "#callback";
-    link.dataset.whatsappUnconfigured = "true";
-    link.title = "WhatsApp contact is not configured yet. Use the callback form for now.";
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      callbackSection?.scrollIntoView({ block: "start" });
-      if (setupNote) {
-        setupNote.hidden = false;
-        setupNote.focus({ preventScroll: true });
-      }
-    });
-  });
-}
-
-initialiseWhatsAppLinks();
-
-// ---------- Service pre-fill from intent / solution cards ----------
-function selectService(service) {
-  if (!serviceSelect || !service) return;
-  const option = Array.from(serviceSelect.options).find(
-    (item) => item.value === service || item.textContent.trim() === service
-  );
-  if (option) serviceSelect.value = option.value;
-}
-
-document.querySelectorAll("[data-service]").forEach((button) => {
-  button.addEventListener("click", () => {
-    selectService(button.dataset.service);
-    callbackSection?.scrollIntoView({ block: "start" });
-  });
-});
-
-document.querySelectorAll("[data-prefill]").forEach((link) => {
-  link.addEventListener("click", () => selectService(link.dataset.prefill));
-});
-
-// Footer section navigation updates the address bar without the browser's native
-// fragment scroll, then performs one scroll using the CSS scroll-padding offset.
-// This avoids browsers applying a second scroll while retaining normal hash URLs.
-document.querySelectorAll(".footer-link-col a[href^='#']").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-    if (!target) return;
-
-    event.preventDefault();
-    history.pushState(null, "", link.hash);
-    // Move focus off the footer link before scrolling. Otherwise some browsers
-    // can bring the focused source link back into view after the destination jump.
-    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "start", behavior: "auto" });
-  });
-});
-
-// ---------- Footer year ----------
-const yearNode = document.querySelector("#current-year");
-if (yearNode) yearNode.textContent = String(new Date().getFullYear());
-
-// ---------- Callback form ----------
-const callbackForm = document.querySelector("#callback-form");
-const feedback = document.querySelector("#form-feedback");
-
-function showFeedback(message, isError = false) {
-  if (!feedback) return;
-  feedback.hidden = false;
-  feedback.classList.toggle("error", isError);
-  feedback.textContent = message;
-  feedback.focus();
-}
-
-function getPayload(form) {
-  const data = new FormData(form);
-  const countryCode = String(data.get("country_code") || "+91");
-  const localNumber = String(data.get("phone") || "").replace(/[^\d]/g, "");
-  return {
-    name: String(data.get("name") || "").trim(),
-    phone: `${countryCode} ${localNumber}`,
-    service: String(data.get("service") || ""),
-    preferred_call_time: String(data.get("call_time") || ""),
-    brief: String(data.get("brief") || "").trim(),
-  };
-}
-
-// Compose the message the lead sends to the business over WhatsApp.
-function buildCallbackMessage(payload) {
-  const lines = [
-    "*New callback request — KP Technologies*",
-    "",
-    `*Name:* ${payload.name}`,
-    `*Phone / WhatsApp:* ${payload.phone}`,
-    `*Service needed:* ${payload.service}`,
-    `*Preferred call time:* ${payload.preferred_call_time}`,
+  const slides = [
+    { label: '01 E-Commerce', src: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=75', alt: 'E-Commerce Platforms', card: '<b>Order confirmed</b><small>UPI checkout · Order #1082 · ₹4,990</small>' },
+    { label: '02 ERP', src: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=75', alt: 'ERP Systems', card: '<b>Warehouse stock synced</b><small>Stock updated across 3 branches</small>' },
+    { label: '03 CRM', src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=75', alt: 'CRM Software', card: '<b>New lead assigned</b><small>Rohit M. · Follow-up 4:30 pm</small>' }
   ];
-  if (payload.brief) lines.push(`*Requirement:* ${payload.brief}`);
-  return lines.join("\n");
-}
 
-if (callbackForm) {
-  callbackForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    feedback.hidden = true;
-    feedback.classList.remove("error");
-
-    if (!callbackForm.reportValidity()) return;
-
-    const payload = getPayload(callbackForm);
-    const digits = payload.phone.replace(/\D/g, "");
-    if (digits.length < 8 || digits.length > 15) {
-      showFeedback("Please enter a valid phone number with the selected country code.", true);
-      document.querySelector("#phone-number")?.focus();
-      return;
-    }
-
-    const businessNumber = String(SITE_CONFIG.whatsappNumber || "").replace(/\D/g, "");
-    if (businessNumber.length < 8 || businessNumber.length > 15) {
-      showFeedback(
-        "The WhatsApp number is not configured correctly. Please contact KP Technologies through another channel.",
-        true
-      );
-      return;
-    }
-
-    const message = buildCallbackMessage(payload);
-    const waUrl = `https://wa.me/${businessNumber}?text=${encodeURIComponent(message)}`;
-
-    // Open WhatsApp with the request pre-filled; the lead taps Send to deliver it.
-    window.open(waUrl, "_blank", "noopener,noreferrer");
-
-    showFeedback(
-      `Thanks, ${payload.name}. WhatsApp is opening with your request to KP Technologies — just tap Send there and the team will get back to you about your preferred slot (${payload.preferred_call_time}).`
-    );
-    callbackForm.reset();
+  document.querySelectorAll('[data-wa]').forEach(link => {
+    link.href = wa(link.dataset.wa || 'Hi KP Technologies, I would like to discuss a project.');
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.insertAdjacentHTML('afterbegin', '<img class="wa-icon" src="https://kptechnologies.org/assets/whatsapp.svg" alt="">');
   });
-}
+
+  const tabs = $('#htabs'), image = $('#himg'), card = $('#hcard');
+  tabs.innerHTML = slides.map((slide, index) => `<button role="tab" aria-selected="${index === 0}" data-index="${index}">${slide.label}</button>`).join('');
+  const showSlide = index => {
+    const slide = slides[index];
+    image.style.opacity = '.2';
+    setTimeout(() => { image.src = slide.src; image.alt = slide.alt; image.style.opacity = '1'; }, 150);
+    card.innerHTML = slide.card;
+    [...tabs.children].forEach((button, buttonIndex) => button.setAttribute('aria-selected', buttonIndex === index));
+  };
+  showSlide(0);
+  tabs.addEventListener('click', event => {
+    const button = event.target.closest('button[data-index]');
+    if (button) { showSlide(Number(button.dataset.index)); clearInterval(slideTimer); }
+  });
+  let slideIndex = 0;
+  const slideTimer = setInterval(() => showSlide(slideIndex = (slideIndex + 1) % slides.length), 6000);
+
+  const needSelect = $('select[name=need]'), dialog = $('#contact-options'), dialogWhatsApp = $('#contact-whatsapp');
+  document.addEventListener('click', event => {
+    const contactLink = event.target.closest('[data-contact]');
+    if (contactLink) {
+      event.preventDefault();
+      const need = contactLink.dataset.contact;
+      dialog.dataset.need = need;
+      $('#contact-title').textContent = `Discuss ${need}`;
+      $('#contact-context').textContent = 'Choose the way that works best for you.';
+      dialogWhatsApp.href = wa(`Hi KP Technologies, I would like to discuss ${need}.`);
+      dialog.showModal();
+    }
+
+    if (event.target.closest('#contact-form')) {
+      needSelect.value = dialog.dataset.need || '';
+      dialog.close();
+      $('#callback').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => $('input[name=contact]').focus(), 400);
+    }
+
+    const pick = event.target.closest('[data-pick]');
+    if (pick) needSelect.value = pick.dataset.pick;
+
+    const approve = event.target.closest('.fl button');
+    if (approve) {
+      const infoCard = approve.closest('.fl');
+      infoCard.innerHTML = `<b class="ok">${approve.textContent === 'Approve' ? 'Approved ✓' : 'Rejected'}</b><small>Anita S. notified</small>`;
+    }
+  });
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+
+  const motionQuery = matchMedia('(min-width:769px) and (prefers-reduced-motion:no-preference)');
+  document.querySelectorAll('.tilt').forEach(element => {
+    const frame = element.querySelector('.frame');
+    element.addEventListener('mousemove', event => {
+      if (!motionQuery.matches) return;
+      const bounds = element.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      frame.style.setProperty('--ry', `${x * 14}deg`);
+      frame.style.setProperty('--rx', `${-y * 10}deg`);
+    });
+    element.addEventListener('mouseleave', () => { frame.style.removeProperty('--ry'); frame.style.removeProperty('--rx'); });
+  });
+
+  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(element => revealObserver.observe(element));
+
+  $('#acc').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    button.nextElementSibling.classList.toggle('open', !open);
+  });
+
+  const form = $('#form'), error = $('#err');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const name = (data.name || '').trim(), contact = (data.contact || '').trim();
+    const validContact = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || /^[6-9]\d{9}$/.test(contact.replace(/\D/g, ''));
+    const message = !name ? 'Please enter your full name.' : !validContact ? 'Enter a valid email or 10-digit Indian mobile number.' : !data.need ? 'Please choose what you need.' : !data.time ? 'Please choose a call time.' : !data.ok ? 'Please tick the consent box so we can contact you.' : '';
+    error.textContent = message;
+    if (message) return;
+    const details = (data.msg || '').trim();
+    const text = `Hi KP Technologies, please get back to me.\nName: ${name}\nContact: ${contact}\nNeed: ${data.need}\nCall time: ${data.time}${details ? `\nDetails: ${details}` : ''}`;
+    window.open(wa(text), '_blank', 'noopener');
+  });
+
+  const root = document.documentElement, themeButton = $('#theme'), themeColor = $('meta[name=theme-color]');
+  const setTheme = theme => {
+    root.dataset.theme = theme;
+    themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+    themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#080a0d' : '#ffffff');
+  };
+  setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  themeButton.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(theme);
+    try { localStorage.setItem('kp-theme', theme); } catch (_) { }
+  });
+})();
